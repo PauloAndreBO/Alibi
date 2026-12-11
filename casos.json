@@ -24,3 +24,4 @@
 {"papel":"Confeiteiro(a)","segredo":"Você ficou na câmara fria consertando o bolo que amassou.","objetivo":"Não conte que o bolo amassou.","motivo":"Você trocou a música porque o bolo não estava pronto.","mentira":"diga que estava na câmara fria.","suspeita":"{n} rondou a mesa de som às 17h30.","alibi":"O sensor da porta confirma {n} na câmara fria das 17h50 às 18h15.","furo":"A câmara fria ficou trancada e vazia desde as 17h30, apesar do que {n} conta."},
 {"papel":"Juiz(a) de paz","segredo":"Você parou para comer pastel e perdeu a hora.","objetivo":"Culpe o trânsito.","motivo":"Você trocou a música porque não aguenta mais marcha nupcial.","mentira":"diga que estava comendo pastel.","suspeita":"{n} já disse que detesta marcha nupcial.","alibi":"A câmera da pastelaria mostra {n} lá até as 18h20.","furo":"A pastelaria onde {n} diz ter comido não abriu hoje."}]}
 ]}
+
