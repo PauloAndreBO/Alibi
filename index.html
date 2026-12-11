@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141a33">
+<title>Álibi</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#141a33;--painel:#212a4d;--papel:#e8d29a;--tinta:#2a2118;--luz:#ffd166;--carimbo:#b8323b;--texto:#eef0fa}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse 90% 55% at 50% 0,#3d4672,transparent),var(--noite);color:var(--texto);font:1.05rem/1.55 system-ui,sans-serif;padding:calc(16px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+header,main{max-width:440px;margin:0 auto}
+h1,h2,.titulo{font-family:"Special Elite",Courier,monospace;font-weight:400;line-height:1.2}
+h1{font-size:4rem;text-align:center;color:var(--luz);margin-top:12vh}
+h2{font-size:1.6rem;margin:22px 0 12px}
+p{margin:0 0 14px}
+.centro{text-align:center}
+.trilho{height:8px;background:var(--painel);border-radius:8px;overflow:hidden}
+#barra{height:100%;width:0;background:var(--luz);transition:width .5s}
+#fase{font-size:.85rem;margin-top:6px;opacity:.8}
+button,input{width:100%;font:inherit;border-radius:10px;padding:14px;margin-top:10px}
+input{background:var(--painel);color:var(--texto);border:2px solid #4a568f}
+button{background:var(--luz);color:var(--tinta);border:0;font-weight:700;cursor:pointer}
+button.sec{background:var(--painel);color:var(--texto)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.erro{color:#ff9aa2;margin-top:10px}
+.carta{perspective:1000px;height:min(440px,60vh);margin:10px 0;padding:0;background:none;color:inherit;font-weight:400;text-align:left}
+.miolo{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.carta.virada .miolo{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;padding:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.frente{background:repeating-linear-gradient(45deg,#7d2630,#7d2630 12px,#6d1f29 12px,#6d1f29 24px);color:#fff;display:grid;place-content:center;text-align:center;border:6px solid var(--papel)}
+.verso{background:var(--papel);color:var(--tinta);transform:rotateY(180deg)}
+.verso h3{font:400 1.4rem "Special Elite",Courier,monospace;margin-bottom:10px}
+.pista{background:var(--papel);color:var(--tinta);border-radius:6px;padding:16px;margin-bottom:12px;box-shadow:0 6px 16px #0006}
+.carimbo{display:inline-block;font-size:2rem;color:var(--carimbo);background:var(--papel);border:5px double var(--carimbo);padding:10px 18px;transform:rotate(-6deg);animation:bater .6s cubic-bezier(.2,1.6,.4,1) 1.8s both}
+.suspense{animation:sumir .4s 1.6s both}
+@keyframes bater{from{opacity:0;transform:scale(3) rotate(15deg)}}
+@keyframes sumir{to{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="progresso" hidden>
+  <div class="trilho"><div id="barra"></div></div>
+  <p id="fase"></p>
+</header>
+<main id="tela"></main>
+<script>
+// ===== TEXTO DO CASO =====
+// Troque este arquivo para criar outro caso. Mantenha os mesmos campos.
+// Regras: 4 personagens, 3 rodadas, e exatamente um com culpado: true.
+const CASO = {
+  titulo: "O sumiço do pudim",
+  introducao: "Festa no apartamento 302. Às 23h00, o pudim da vovó Cida estava inteiro na geladeira. Às 23h30, só restava a forma. Uma das quatro pessoas presentes é culpada.",
+  personagens: [
+    { papel: "DJ", culpado: false,
+      segredo: "Durante o apagão você estava na varanda, ligando para uma pessoa que jurou nunca mais procurar.",
+      objetivo: "Evite admitir a ligação, a menos que a suspeita aperte." },
+    { papel: "Fotógrafo(a)", culpado: false,
+      segredo: "Durante o apagão você ficou na sala fazendo fotos ridículas de quem estava dormindo. Antes da festa, também fotografou o pudim.",
+      objetivo: "Evite mostrar as fotos cedo demais: ninguém autorizou." },
+    { papel: "Guru do Yoga", culpado: false,
+      segredo: "Você disse que ia meditar no sofá, mas dormiu e roncou. A colher na sua bolsa é do seu pote de chia.",
+      objetivo: "Proteja sua reputação: você estava “meditando”." },
+    { papel: "Síndico(a)", culpado: true,
+      segredo: "Foi você! Você desligou o disjuntor para o alarme da geladeira não tocar e comeu o pudim no escuro.",
+      objetivo: "Minta: diga que desceu ao subsolo para religar a energia do prédio. Jogue a suspeita nos outros." }
+  ],
+  // {0}=DJ, {1}=Fotógrafo(a), {2}=Guru, {3}=Síndico(a): viram os nomes dos jogadores.
+  rodadas: [
+    ["A luz acabou às 23h10 e voltou às 23h20.",
+     "A geladeira apita quando é aberta, mas só se houver energia. Ninguém ouviu apito algum."],
+    ["Há uma colher suja de algo amarelado na bolsa de {2}.",
+     "O celular de {1} tem uma foto do pudim, tirada às 22h55.",
+     "Alguém ouviu {0} sussurrar: “ninguém pode saber disso”."],
+    ["O registro de chamadas mostra {0} ao telefone das 23h08 às 23h22, e a vizinha confirma: sempre na varanda.",
+     "{1} tem uma sequência de fotos das 23h11 às 23h19: {2} dormindo no sofá.",
+     "Os outros apartamentos não ficaram sem luz. O único quadro de disjuntores usado fica na cozinha, ao lado da geladeira."]
+  ],
+  solucao: "A geladeira não apitou, então foi aberta no apagão. {0} estava na varanda, ao telefone. {1} fotografava na sala, e {2} aparece dormindo nas fotos. Sobra {3}, que mentiu sobre o subsolo: o prédio nunca ficou sem luz. Bastou desligar o disjuntor da cozinha."
+};
+
+// ===== JOGO =====
+const tela = document.getElementById("tela");
+const FASES = ["Jogadores", "Cartas secretas", "Rodada 1", "Rodada 2", "Rodada 3", "Votação", "Revelação"];
+let jogadores = [];   // {nome, personagem}, na ordem em que o celular passa
+let votos = [];
+let emJogo = false;
+
+const esc = t => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+// Nome de quem interpreta o personagem i
+const nomeDe = i => jogadores.find(j => j.personagem === CASO.personagens[i]).nome;
+const preencher = t => t.replace(/\{(\d)\}/g, (_, i) => `<b>${esc(nomeDe(+i))}</b> (${CASO.personagens[i].papel})`);
+
+function mostrar(html, fase) {
+  tela.innerHTML = html;
+  const p = document.getElementById("progresso");
+  p.hidden = fase === undefined;
+  if (fase !== undefined) {
+    document.getElementById("barra").style.width = `${(fase + 1) / FASES.length * 100}%`;
+    document.getElementById("fase").textContent = `${FASES[fase]}: fase ${fase + 1} de ${FASES.length}`;
+  }
+  window.scrollTo(0, 0);
+}
+const clique = (id, fn) => document.getElementById(id).onclick = fn;
+
+function inicio() {
+  emJogo = false;
+  mostrar(`<h1>Álibi</h1><p class="centro">Um mistério para 4 pessoas e 1 celular.</p><button id="ir">Começar investigação</button>`);
+  clique("ir", nomes);
+}
+
+function nomes() {
+  const campos = [0, 1, 2, 3].map(i =>
+    `<input maxlength="16" aria-label="Nome do jogador ${i + 1}" placeholder="Jogador ${i + 1}" value="${esc(jogadores[i]?.nome || "")}">`).join("");
+  mostrar(`<h2>Quem vai investigar?</h2>${campos}<p class="erro" id="erro" role="alert"></p><button id="ir">Distribuir cartas</button>`, 0);
+  clique("ir", () => {
+    const lista = [...tela.querySelectorAll("input")].map(i => i.value.trim());
+    if (lista.some(n => !n) || new Set(lista.map(n => n.toLowerCase())).size < 4) {
+      document.getElementById("erro").textContent = "Preencha os 4 nomes, sem repetir.";
+      return;
+    }
+    // Sorteia os personagens (Fisher-Yates)
+    const papeis = [...CASO.personagens];
+    for (let i = 3; i > 0; i--) {
+      const r = Math.floor(Math.random() * (i + 1));
+      [papeis[i], papeis[r]] = [papeis[r], papeis[i]];
+    }
+    jogadores = lista.map((nome, i) => ({ nome, personagem: papeis[i] }));
+    emJogo = true;
+    mostrar(`<h2>${CASO.titulo}</h2><p>${CASO.introducao}</p><p>Agora cada pessoa vê sua carta em segredo.</p><button id="ir">Ver cartas</button>`, 1);
+    clique("ir", () => passar(0, 1, carta));
+  });
+}
+
+// Tela neutra entre um jogador e outro
+function passar(i, fase, depois) {
+  const nome = esc(jogadores[i].nome);
+  mostrar(`<div class="centro"><h2>Passe o celular para ${nome}</h2><p>Os outros não podem olhar.</p><button id="ir">Sou ${nome}</button></div>`, fase);
+  clique("ir", () => depois(i));
+}
+
+function carta(i) {
+  mostrar(`<button class="carta" id="carta" aria-label="Virar carta"><div class="miolo">
+    <div class="face frente"><p class="titulo">Confidencial</p><p>Toque para virar</p></div>
+    <div class="face verso" id="verso"></div></div></button>
+    <button id="ir" hidden>Esconder e continuar</button>`, 1);
+  const el = document.getElementById("carta");
+  const p = jogadores[i].personagem;
+  el.onclick = () => {
+    const virada = el.classList.toggle("virada");
+    // O segredo só existe na página enquanto a carta está aberta
+    if (virada) {
+      document.getElementById("verso").innerHTML = `<h3>${p.papel}</h3>
+        <p><b>${p.culpado ? "Você tem culpa no cartório." : "Você é inocente."}</b></p><p>${p.segredo}</p><p>${p.objetivo}</p>`;
+      document.getElementById("ir").hidden = false;
+    } else setTimeout(() => { if (!el.classList.contains("virada")) document.getElementById("verso").innerHTML = ""; }, 700);
+  };
+  clique("ir", () => i < 3 ? passar(i + 1, 1, carta) : rodada(0));
+}
+
+function rodada(r) {
+  const elenco = jogadores.map(j => `${esc(j.nome)}: ${j.personagem.papel}`).join("<br>");
+  const pistas = CASO.rodadas.slice(0, r + 1).reverse().map((lista, k) =>
+    `<h2>Pistas da rodada ${r - k + 1}</h2>` + lista.map(t => `<div class="pista">${preencher(t)}</div>`).join("")).join("");
+  mostrar(`<p>${elenco}</p><p>Leiam em voz alta e discutam. Cada um defende o próprio álibi.</p>${pistas}
+    <button id="ir">${r < 2 ? "Próxima rodada" : "Ir para a votação"}</button>`, 2 + r);
+  clique("ir", () => {
+    if (r < 2) return rodada(r + 1);
+    votos = [];
+    passar(0, 5, votar);
+  });
+}
+
+function votar(i) {
+  const opcoes = jogadores.map((j, k) => k === i ? "" :
+    `<button class="sec" data-v="${k}">${esc(j.nome)} (${j.personagem.papel})</button>`).join("");
+  mostrar(`<h2>${esc(jogadores[i].nome)}, quem comeu o pudim?</h2>${opcoes}`, 5);
+  tela.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
+    votos.push(+b.dataset.v);
+    if (i < 3) return passar(i + 1, 5, votar);
+    mostrar(`<div class="centro"><h2>Votos lacrados</h2><p>Coloquem o celular no centro da mesa.</p><button id="ir">Revelar culpado</button></div>`, 5);
+    clique("ir", revelar);
+  });
+}
+
+function revelar() {
+  emJogo = false;
+  const total = jogadores.map((_, k) => votos.filter(v => v === k).length);
+  const c = jogadores.findIndex(j => j.personagem.culpado);
+  // Empate favorece quem é culpado
+  const pego = total.every((t, k) => k === c || t < total[c]);
+  const placar = jogadores.map((j, k) => `${esc(j.nome)}: ${total[k]} voto(s)`).join("<br>");
+  mostrar(`<div class="centro"><h2 class="suspense">A pessoa culpada é...</h2>
+    <p class="titulo carimbo">${esc(jogadores[c].nome)}</p>
+    <h2>${pego ? "Caso encerrado: os inocentes venceram!" : "Fuga perfeita: quem comeu o pudim venceu!"}</h2><p>${placar}</p></div>
+    <div class="pista">${preencher(CASO.solucao)}</div><button id="ir">Jogar de novo</button>`, 6);
+  clique("ir", nomes);
+}
+
+// Evita perder a partida e esconde a carta se o app for minimizado
+window.addEventListener("beforeunload", e => { if (emJogo) e.preventDefault(); });
+document.addEventListener("visibilitychange", () => {
+  const el = document.querySelector(".carta.virada");
+  if (document.hidden && el) el.click();
+});
+
+inicio();
+</script>
+</body>
+</html>
