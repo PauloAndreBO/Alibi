@@ -262,7 +262,7 @@ function carta(i) {
   const limpar = () => setTimeout(() => { if (!el.classList.contains("virada")) verso.innerHTML = ""; }, 700);
   const fechar = () => { el.classList.remove("virada"); limpar(); el.disabled = true; ir.hidden = false; };
   el.onclick = () => {
-    if (el.classList.toggle("virada")) {
+    if (el.classList.toggle("virada")) { navigator.vibrate?.(40);
       verso.innerHTML = `<h3>${p.papel}</h3><p><b>${p.culpado ? "Você tem culpa no cartório." : "Você é inocente."}</b></p><p>${p.segredo}</p><p>${p.objetivo}</p>`;
       ir.hidden = false;
       iniciarTimer(30, fechar);
@@ -275,11 +275,27 @@ function carta(i) {
   clique("ir", () => i < 3 ? passar(i + 1, 1, carta) : rodada(0));
 }
 
+const PERGUNTAS = [
+  "o que você estava segurando nas mãos na hora do crime?",
+  "qual foi a primeira coisa que você fez ao notar que algo estava errado?",
+  "conte, em uma frase, onde você estava.",
+  "quem aqui parece o(a) menos suspeito(a), e por quê?",
+  "diga um detalhe que só quem estava lá saberia.",
+  "quem estava mais perto de você naquele momento?",
+  "se tivesse que apostar agora, quem mentiu mais até aqui?",
+  "o que você viu que ninguém mais percebeu?"
+];
+let desl = 0;
+function interrogatorio(r) {
+  if (r === 0) desl = sorteio(4);
+  const j = jogadores[(desl + r) % 4];
+  return `<div class="pista"><b>Interrogatório do detetive:</b> ${esc(j.nome)}, ${PERGUNTAS[sorteio(PERGUNTAS.length)]} Responda em voz alta.</div>`;
+}
 function rodada(r) {
   const elenco = jogadores.map(j => `${esc(j.nome)}: ${j.p.papel}`).join("<br>");
   const pistas = caso.rodadas.slice(0, r + 1).map((lista, k) =>
     `<h2>Pistas da rodada ${k + 1}</h2>` + lista.map(t => `<div class="pista">${preencher(t)}</div>`).join("")).reverse().join("");
-  mostrar(`<div class="timer" id="timer"></div><p>${caso.introducao}</p><p>${elenco}</p>${pistas}<button id="ir">${r < 2 ? "Próxima rodada" : "Ir para a votação"}</button>`, 2 + r);
+  mostrar(`<div class="timer" id="timer"></div>${interrogatorio(r)}<p>${caso.introducao}</p><p>${elenco}</p>${pistas}<button id="ir">${r < 2 ? "Próxima rodada" : "Ir para a votação"}</button>`, 2 + r);
   iniciarTimer(90);
   clique("ir", () => r < 2 ? rodada(r + 1) : passar(0, 5, votar));
 }
@@ -312,7 +328,7 @@ function revelar() {
   const pego = total.every((t, k) => k === c || t < total[c]);
   jogadores.forEach((j, k) => { if (k === c) { if (!pego) pontuar(j.nome, 2); } else if (pego) pontuar(j.nome, 1); });
 
-  const etapa1 = () => {
+  const etapa1 = () => { navigator.vibrate?.([80, 60, 160]);
     mostrar(`<div class="centro"><h2 class="suspense">A pessoa culpada é...</h2><p class="titulo carimbo">${esc(jogadores[c].nome)}</p><p>${jogadores[c].p.papel}</p><div class="tarde"><button id="ir">Continuar</button></div></div>`, 6);
     clique("ir", etapa2);
   };
@@ -322,8 +338,8 @@ function revelar() {
   };
   const etapa3 = () => {
     const linhas = jogadores.map((j, k) => `<li><span>${esc(j.nome)}</span><b>${total[k]} voto(s)</b></li>`).join("");
-    mostrar(`<div class="centro"><h2>${pego ? "Os inocentes venceram!" : "Fuga perfeita!"}</h2><p>${pego ? "Cada inocente ganhou 1 ponto." : esc(jogadores[c].nome) + " ganhou 2 pontos."}</p></div><h2>Votos</h2><ol class="placar">${linhas}</ol><h2>Placar geral</h2>${placarHtml()}<button id="ir">Nova partida</button>`, 6);
-    clique("ir", inicio);
+    mostrar(`<div class="centro"><h2>${pego ? "Os inocentes venceram!" : "Fuga perfeita!"}</h2><p>${pego ? "Cada inocente ganhou 1 ponto." : esc(jogadores[c].nome) + " ganhou 2 pontos."}</p></div><h2>Detetives que acertaram</h2><p>${jogadores.filter((_, k) => votos[k] === c).map(j => esc(j.nome)).join(", ") || "Ninguém"}</p><h2>Votos</h2><ol class="placar">${linhas}</ol><h2>Placar geral</h2>${placarHtml()}<button id="ir">Repetir esta história</button><button class="sec" id="outra">Escolher outra história</button>`, 6);
+    clique("ir", () => nomes()); clique("outra", inicio);
   };
   etapa1();
 }
@@ -339,5 +355,6 @@ inicio();
 </script>
 </body>
 </html>
+
 
 
