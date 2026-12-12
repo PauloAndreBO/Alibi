@@ -68,7 +68,7 @@ input:focus{border-color:var(--luz);box-shadow:0 0 0 3px #ffd16633}
 .frente::before{content:"🔍";font-size:3.4rem;display:block}
 .placar li:first-child{box-shadow:inset 4px 0 var(--luz)}
 #tela>*{animation:entra .3s both}
-@keyframes entra{from{opacity:0;transform:translateY(8px)}}</style>
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}.mudo{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));right:10px;width:auto;margin:0;padding:6px 10px;z-index:5;background:var(--painel);color:var(--texto);box-shadow:none}</style>
 </head>
 <body>
 <header id="progresso" hidden><div class="trilho"><div id="barra"></div></div><p id="fase"></p></header>
@@ -130,6 +130,41 @@ const tela = document.getElementById("tela");
 const FASES = ["Jogadores", "Cartas secretas", "Rodada 1", "Rodada 2", "Rodada 3", "Votação", "Revelação"];
 let base, caso, jogadores = [], votos = [], emJogo = false, nomesSalvos = [], tm = null;
 
+let falsa = null;
+let mudo = false, ac;
+try { mudo = localStorage.getItem("alibi-mudo") === "1"; } catch {}
+function tom(f, d = .15, tipo = "sine", t0 = 0, vol = .12) {
+  if (mudo) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === "suspended") ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + t0;
+    o.type = tipo; o.frequency.value = f;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + d);
+  } catch {}
+}
+const som = {
+  toque: () => tom(520, .06, "triangle", 0, .06),
+  virar: () => { tom(220, .12, "sawtooth", 0, .05); tom(330, .15, "triangle", .08); },
+  fim: () => [0, .25, .5].forEach(t => tom(880, .18, "square", t, .07)),
+  carimbo: () => { tom(90, .25, "sine", 0, .3); tom(60, .35, "square", .02, .08); },
+  vitoria: () => [523, 659, 784, 1047].forEach((f, i) => tom(f, .25, "triangle", i * .12)),
+  derrota: () => [392, 330, 262, 196].forEach((f, i) => tom(f, .3, "sawtooth", i * .15, .07))
+};
+const bm = document.createElement("button");
+bm.className = "mudo";
+bm.setAttribute("aria-label", "Ligar ou desligar o som");
+const rotulo = () => { bm.textContent = mudo ? "🔇" : "🔊"; };
+rotulo();
+bm.onclick = () => { mudo = !mudo; try { localStorage.setItem("alibi-mudo", mudo ? "1" : "0"); } catch {} rotulo(); };
+document.body.appendChild(bm);
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (b && !b.classList.contains("mudo") && !b.classList.contains("carta")) som.toque();
+});
 const esc = t => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const sorteio = n => Math.floor(Math.random() * n);
 const preencher = t => t.replace(/\{(\d)\}/g, (_, i) => {
@@ -171,7 +206,7 @@ function iniciarTimer(seg, aoFim) {
       limparTimer();
       box.classList.add("fim");
       box.innerHTML = `<span class="tempo">Tempo esgotado</span>`;
-      if (aoFim) aoFim();
+      som.fim(); if (aoFim) aoFim();
     }
   }, 250);
   pausa.onclick = () => {
@@ -241,6 +276,11 @@ function nomes() {
       [papeis[i], papeis[r]] = [papeis[r], papeis[i]];
     }
     jogadores = lista.map((nome, i) => ({ nome, p: papeis[i] }));
+    const inoc = jogadores.map((_, k) => k).filter(k => !jogadores[k].p.culpado);
+    const a = inoc[sorteio(3)];
+    let b = a;
+    while (b === a) b = inoc[sorteio(3)];
+    falsa = { a, b };
     emJogo = true;
     mostrar(`<h2>${caso.titulo}</h2><p>${caso.introducao}</p><button id="ir">Ver cartas</button>`, 1);
     clique("ir", () => passar(0, 1, carta));
@@ -262,8 +302,8 @@ function carta(i) {
   const limpar = () => setTimeout(() => { if (!el.classList.contains("virada")) verso.innerHTML = ""; }, 700);
   const fechar = () => { el.classList.remove("virada"); limpar(); el.disabled = true; ir.hidden = false; };
   el.onclick = () => {
-    if (el.classList.toggle("virada")) { navigator.vibrate?.(40);
-      verso.innerHTML = `<h3>${p.papel}</h3><p><b>${p.culpado ? "Você tem culpa no cartório." : "Você é inocente."}</b></p><p>${p.segredo}</p><p>${p.objetivo}</p>`;
+    if (el.classList.toggle("virada")) { navigator.vibrate?.(40); som.virar();
+      verso.innerHTML = `<h3>${p.papel}</h3><p><b>${p.culpado ? "Você tem culpa no cartório." : "Você é inocente."}</b></p><p>${p.segredo}</p><p>${p.objetivo}</p>${i === falsa.a ? `<p><b>Pista falsa:</b> na rodada 2, diga em voz alta que viu <b>${esc(jogadores[falsa.b].nome)}</b> agindo de forma estranha. Não é verdade: é para confundir. Você ganha 1 ponto se essa pessoa receber 2 votos ou mais.</p>` : ""}`;
       ir.hidden = false;
       iniciarTimer(30, fechar);
     } else {
@@ -328,7 +368,9 @@ function revelar() {
   const pego = total.every((t, k) => k === c || t < total[c]);
   jogadores.forEach((j, k) => { if (k === c) { if (!pego) pontuar(j.nome, 2); } else if (pego) pontuar(j.nome, 1); });
 
-  const etapa1 = () => { navigator.vibrate?.([80, 60, 160]);
+  const bonus = total[falsa.b] >= 2;
+  if (bonus) pontuar(jogadores[falsa.a].nome, 1);
+  const etapa1 = () => { navigator.vibrate?.([80, 60, 160]); setTimeout(som.carimbo, 1800);
     mostrar(`<div class="centro"><h2 class="suspense">A pessoa culpada é...</h2><p class="titulo carimbo">${esc(jogadores[c].nome)}</p><p>${jogadores[c].p.papel}</p><div class="tarde"><button id="ir">Continuar</button></div></div>`, 6);
     clique("ir", etapa2);
   };
@@ -336,9 +378,9 @@ function revelar() {
     mostrar(`<h2>A pista decisiva</h2><div class="pista">${preencher(caso.decisiva)}</div><p>Os outros três suspeitos tinham álibi confirmado.</p><button id="ir">Continuar</button>`, 6);
     clique("ir", etapa3);
   };
-  const etapa3 = () => {
+  const etapa3 = () => { pego ? som.vitoria() : som.derrota();
     const linhas = jogadores.map((j, k) => `<li><span>${esc(j.nome)}</span><b>${total[k]} voto(s)</b></li>`).join("");
-    mostrar(`<div class="centro"><h2>${pego ? "Os inocentes venceram!" : "Fuga perfeita!"}</h2><p>${pego ? "Cada inocente ganhou 1 ponto." : esc(jogadores[c].nome) + " ganhou 2 pontos."}</p></div><h2>Detetives que acertaram</h2><p>${jogadores.filter((_, k) => votos[k] === c).map(j => esc(j.nome)).join(", ") || "Ninguém"}</p><h2>Votos</h2><ol class="placar">${linhas}</ol><h2>Placar geral</h2>${placarHtml()}<button id="ir">Repetir esta história</button><button class="sec" id="outra">Escolher outra história</button>`, 6);
+    mostrar(`<div class="centro"><h2>${pego ? "Os inocentes venceram!" : "Fuga perfeita!"}</h2><p>${pego ? "Cada inocente ganhou 1 ponto." : esc(jogadores[c].nome) + " ganhou 2 pontos."}</p></div><h2>Pista falsa</h2><p>${esc(jogadores[falsa.a].nome)} tentou incriminar ${esc(jogadores[falsa.b].nome)}. ${bonus ? "Funcionou: +1 ponto." : "Não funcionou."}</p><h2>Detetives que acertaram</h2><p>${jogadores.filter((_, k) => votos[k] === c).map(j => esc(j.nome)).join(", ") || "Ninguém"}</p><h2>Votos</h2><ol class="placar">${linhas}</ol><h2>Placar geral</h2>${placarHtml()}<button id="ir">Repetir esta história</button><button class="sec" id="outra">Escolher outra história</button>`, 6);
     clique("ir", () => nomes()); clique("outra", inicio);
   };
   etapa1();
@@ -355,6 +397,7 @@ inicio();
 </script>
 </body>
 </html>
+
 
 
 
