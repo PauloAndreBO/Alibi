@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141a33">
 <title>Álibi</title>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 :root{--noite:#141a33;--painel:#212a4d;--papel:#e8d29a;--tinta:#2a2118;--luz:#ffd166;--carimbo:#b8323b;--texto:#eef0fa}
 *{box-sizing:border-box;margin:0}
@@ -45,7 +45,30 @@ button.mini{width:auto;margin:0;padding:8px 14px}
 .placar{list-style:none;padding:0;margin:0 0 14px}
 .placar li{display:flex;justify-content:space-between;background:var(--painel);border-radius:8px;padding:10px 14px;margin-bottom:6px}
 .tarde{animation:surgir .01s 2.4s both}
-@keyframes surgir{from{opacity:0;visibility:hidden}}</style>
+@keyframes surgir{from{opacity:0;visibility:hidden}}/* estilo-v2 */
+body{font-family:"Special Elite",Courier,monospace;background:conic-gradient(from 180deg at 50% -8%,transparent 135deg,#ffd16622 165deg,#ffd16638 180deg,#ffd16622 195deg,transparent 225deg),radial-gradient(ellipse 90% 55% at 50% 0,#3d4672,transparent),var(--noite);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>")}
+h1,h2,h3,.carimbo{font-family:Limelight,Georgia,serif;font-weight:400}
+h1{letter-spacing:.04em;text-shadow:0 0 28px #ffd16688,0 3px 0 #8a5a00}
+h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px dashed #ffd16655}
+.centro h2{border:0}
+button{box-shadow:0 4px 0 #b98a1d,0 10px 18px #0006;transition:transform .1s,box-shadow .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #b98a1d}
+button.sec{border:1px solid #4a568f;box-shadow:0 4px 0 #0e1330,0 10px 18px #0006}
+button.sec:active{box-shadow:0 1px 0 #0e1330}
+button.mini,.carta,.carta:active{box-shadow:none;transform:none}
+input:focus{border-color:var(--luz);box-shadow:0 0 0 3px #ffd16633}
+#barra{background:linear-gradient(90deg,#ffb703,#ffd166);box-shadow:0 0 12px #ffd166}
+.tempo{text-shadow:0 0 12px #ffd16688}
+.pista{position:relative;background:repeating-linear-gradient(#e8d29a,#e8d29a 27px,#d9c186 28px);padding:20px 16px 14px;transform:rotate(-.6deg)}
+.pista:nth-child(even){transform:rotate(.7deg)}
+.pista::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#b8323b);box-shadow:0 3px 4px #0008}
+.verso{background:repeating-linear-gradient(#e8d29a,#e8d29a 27px,#d9c186 28px)}
+.verso h3{font-family:Limelight,Georgia,serif}
+.frente::before{content:"🔍";font-size:3.4rem;display:block}
+.placar li:first-child{box-shadow:inset 4px 0 var(--luz)}
+#tela>*{animation:entra .3s both}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}</style>
 </head>
 <body>
 <header id="progresso" hidden><div class="trilho"><div id="barra"></div></div><p id="fase"></p></header>
@@ -294,3 +317,4 @@ inicio();
 </script>
 </body>
 </html>
+
