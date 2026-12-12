@@ -38,7 +38,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @keyframes bater{from{opacity:0;transform:scale(3) rotate(15deg)}}
 @keyframes sumir{to{opacity:.35}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
-</style>
+.timer{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--painel);border-radius:10px;padding:8px 12px;margin:10px 0}
+.tempo{font:1.5rem "Special Elite",Courier,monospace}
+button.mini{width:auto;margin:0;padding:8px 14px}
+.timer.fim{outline:2px solid var(--carimbo)}
+.placar{list-style:none;padding:0;margin:0 0 14px}
+.placar li{display:flex;justify-content:space-between;background:var(--painel);border-radius:8px;padding:10px 14px;margin-bottom:6px}
+.tarde{animation:surgir .01s 2.4s both}
+@keyframes surgir{from{opacity:0;visibility:hidden}}</style>
 </head>
 <body>
 <header id="progresso" hidden><div class="trilho"><div id="barra"></div></div><p id="fase"></p></header>
@@ -73,9 +80,10 @@ const CASOS = {"casos":[
 ]}
 
 .casos;
+const CHAVE = "alibi-placar-v1";
 const tela = document.getElementById("tela");
 const FASES = ["Jogadores", "Cartas secretas", "Rodada 1", "Rodada 2", "Rodada 3", "Votação", "Revelação"];
-let base, caso, jogadores = [], votos = [], emJogo = false;
+let base, caso, jogadores = [], votos = [], emJogo = false, nomesSalvos = [], tm = null;
 
 const esc = t => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const sorteio = n => Math.floor(Math.random() * n);
@@ -84,19 +92,65 @@ const preencher = t => t.replace(/\{(\d)\}/g, (_, i) => {
   return `<b>${esc(jogadores.find(j => j.p === p).nome)}</b> (${p.papel})`;
 });
 
-// Sorteia o culpado e monta cartas, pistas e solução coerentes
+// ---- Placar acumulado (localStorage) ----
+function lerPlacar() { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { return {}; } }
+function gravarPlacar(p) { try { localStorage.setItem(CHAVE, JSON.stringify(p)); } catch {} }
+function pontuar(nome, pts) {
+  const p = lerPlacar(), k = "j:" + nome.toLowerCase();
+  p[k] = { nome: p[k]?.nome || nome, pts: (p[k]?.pts || 0) + pts };
+  gravarPlacar(p);
+}
+function placarHtml() {
+  const l = Object.values(lerPlacar()).sort((a, b) => b.pts - a.pts);
+  return l.length
+    ? `<ol class="placar">` + l.map(x => `<li><span>${esc(x.nome)}</span><b>${x.pts}</b></li>`).join("") + `</ol>`
+    : `<p class="centro">Nenhuma partida ainda.</p>`;
+}
+
+// ---- Timer: sempre limpo ao trocar de tela ----
+function limparTimer() { if (tm) { clearInterval(tm.id); tm = null; } }
+function iniciarTimer(seg, aoFim) {
+  limparTimer();
+  const box = document.getElementById("timer");
+  box.classList.remove("fim");
+  box.innerHTML = `<span class="tempo" id="tempo"></span><button class="sec mini" id="pausa">Pausar</button>`;
+  const t = tm = { resta: seg, fimEm: Date.now() + seg * 1000, pausado: false, id: 0 };
+  const tempo = document.getElementById("tempo"), pausa = document.getElementById("pausa");
+  const desenhar = () => tempo.textContent = `${Math.floor(t.resta / 60)}:${String(t.resta % 60).padStart(2, "0")}`;
+  desenhar();
+  t.id = setInterval(() => {
+    if (t.pausado) return;
+    t.resta = Math.max(0, Math.ceil((t.fimEm - Date.now()) / 1000));
+    desenhar();
+    if (t.resta === 0) {
+      limparTimer();
+      box.classList.add("fim");
+      box.innerHTML = `<span class="tempo">Tempo esgotado</span>`;
+      if (aoFim) aoFim();
+    }
+  }, 250);
+  pausa.onclick = () => {
+    t.pausado = !t.pausado;
+    if (t.pausado) t.resta = Math.max(0, Math.ceil((t.fimEm - Date.now()) / 1000));
+    else t.fimEm = Date.now() + t.resta * 1000;
+    pausa.textContent = t.pausado ? "Retomar" : "Pausar";
+  };
+}
+
+// Sorteia o culpado e monta cartas, pistas e pista decisiva coerentes
 function montar(h) {
-  const c = sorteio(4);
+  const c = sorteio(4), ps = h.personagens;
   const f = (t, i) => t.replaceAll("{n}", `{${i}}`);
   return {
-    ...h,
-    personagens: h.personagens.map((p, i) => ({ papel: p.papel, culpado: i === c, segredo: i === c ? p.motivo : p.segredo, objetivo: i === c ? "Minta: " + p.mentira : p.objetivo })),
-    rodadas: [h.fatos, h.personagens.map((p, i) => f(p.suspeita, i)), h.personagens.map((p, i) => f(i === c ? p.furo : p.alibi, i))],
-    solucao: `Três suspeitos têm álibi. ${f(h.personagens[c].furo, c)} A mentira entrega {${c}}.`
+    titulo: h.titulo, introducao: h.introducao, pergunta: h.pergunta,
+    personagens: ps.map((p, i) => ({ papel: p.papel, culpado: i === c, segredo: i === c ? p.motivo : p.segredo, objetivo: i === c ? "Minta: " + p.mentira : p.objetivo })),
+    rodadas: [h.fatos, ps.map((p, i) => f(p.suspeita, i)), ps.map((p, i) => f(i === c ? p.furo : p.alibi, i))],
+    decisiva: f(ps[c].furo, c)
   };
 }
 
 function mostrar(html, fase) {
+  limparTimer();
   tela.innerHTML = html;
   document.getElementById("progresso").hidden = fase === undefined;
   if (fase !== undefined) {
@@ -110,12 +164,22 @@ const clique = (id, fn) => document.getElementById(id).onclick = fn;
 function inicio() {
   emJogo = false;
   mostrar(`<h1>Álibi</h1><p class="centro">4 pessoas, 1 celular. Escolham a história.</p>` +
-    CASOS.map((h, i) => `<button class="sec" data-h="${i}">${h.titulo}</button>`).join(""));
+    CASOS.map((h, i) => `<button class="sec" data-h="${i}">${h.titulo}</button>`).join("") +
+    `<h2>Placar geral</h2>${placarHtml()}<button class="sec" id="zerar">Zerar placar</button>`);
   tela.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { base = CASOS[b.dataset.h]; nomes(); });
+  const z = document.getElementById("zerar");
+  let pronto = false;
+  z.onclick = () => {
+    if (!pronto) {
+      pronto = true;
+      z.textContent = "Toque de novo para apagar tudo";
+      setTimeout(() => { pronto = false; z.textContent = "Zerar placar"; }, 4000);
+    } else { gravarPlacar({}); inicio(); }
+  };
 }
 
 function nomes() {
-  const campos = [0, 1, 2, 3].map(i => `<input maxlength="12" aria-label="Nome do jogador ${i + 1}" placeholder="Jogador ${i + 1}" value="${esc(jogadores[i]?.nome || "")}">`).join("");
+  const campos = [0, 1, 2, 3].map(i => `<input maxlength="12" aria-label="Nome do jogador ${i + 1}" placeholder="Jogador ${i + 1}" value="${esc(nomesSalvos[i] || "")}">`).join("");
   mostrar(`<h2>Quem vai investigar?</h2><p>Até 12 caracteres por nome.</p>${campos}<p class="erro" id="erro" role="alert"></p><button id="ir">Distribuir cartas</button>`, 0);
   clique("ir", () => {
     const lista = [...tela.querySelectorAll("input")].map(i => i.value.trim());
@@ -123,6 +187,7 @@ function nomes() {
       document.getElementById("erro").textContent = "Preencha os 4 nomes, sem repetir.";
       return;
     }
+    nomesSalvos = lista;
     caso = montar(base);
     votos = [];
     const papeis = [...caso.personagens];
@@ -138,21 +203,29 @@ function nomes() {
 }
 
 function passar(i, fase, depois) {
-  const nome = esc(jogadores[i].nome);
+  const nome = esc(jogadores[i].nome), t0 = Date.now();
   mostrar(`<div class="centro"><h2>Passe o celular para ${nome}</h2><p>Os outros não podem olhar.</p><button id="ir">Sou ${nome}</button></div>`, fase);
-  clique("ir", () => depois(i));
+  // Ignora toque duplo logo após a troca de tela
+  clique("ir", () => { if (Date.now() - t0 > 400) depois(i); });
 }
 
 function carta(i) {
-  mostrar(`<button class="carta" id="carta" aria-label="Virar carta"><div class="miolo"><div class="face frente"><p class="titulo">Confidencial</p><p>Toque para virar</p></div><div class="face verso" id="verso"></div></div></button><button id="ir" hidden>Esconder e continuar</button>`, 1);
-  const el = document.getElementById("carta");
-  const verso = document.getElementById("verso");
+  mostrar(`<div class="timer" id="timer"><span>Você terá 30 s para ler.</span></div><button class="carta" id="carta" aria-label="Virar carta"><div class="miolo"><div class="face frente"><p class="titulo">Confidencial</p><p>Toque para virar</p></div><div class="face verso" id="verso"></div></div></button><button id="ir" hidden>Esconder e continuar</button>`, 1);
+  const el = document.getElementById("carta"), verso = document.getElementById("verso");
+  const ir = document.getElementById("ir"), box = document.getElementById("timer");
   const p = jogadores[i].p;
+  const limpar = () => setTimeout(() => { if (!el.classList.contains("virada")) verso.innerHTML = ""; }, 700);
+  const fechar = () => { el.classList.remove("virada"); limpar(); el.disabled = true; ir.hidden = false; };
   el.onclick = () => {
     if (el.classList.toggle("virada")) {
       verso.innerHTML = `<h3>${p.papel}</h3><p><b>${p.culpado ? "Você tem culpa no cartório." : "Você é inocente."}</b></p><p>${p.segredo}</p><p>${p.objetivo}</p>`;
-      document.getElementById("ir").hidden = false;
-    } else setTimeout(() => { if (!el.classList.contains("virada")) verso.innerHTML = ""; }, 700);
+      ir.hidden = false;
+      iniciarTimer(30, fechar);
+    } else {
+      limparTimer();
+      box.innerHTML = `<span>Carta escondida.</span>`;
+      limpar();
+    }
   };
   clique("ir", () => i < 3 ? passar(i + 1, 1, carta) : rodada(0));
 }
@@ -161,30 +234,53 @@ function rodada(r) {
   const elenco = jogadores.map(j => `${esc(j.nome)}: ${j.p.papel}`).join("<br>");
   const pistas = caso.rodadas.slice(0, r + 1).map((lista, k) =>
     `<h2>Pistas da rodada ${k + 1}</h2>` + lista.map(t => `<div class="pista">${preencher(t)}</div>`).join("")).reverse().join("");
-  mostrar(`<p>${caso.introducao}</p><p>${elenco}</p>${pistas}<button id="ir">${r < 2 ? "Próxima rodada" : "Ir para a votação"}</button>`, 2 + r);
+  mostrar(`<div class="timer" id="timer"></div><p>${caso.introducao}</p><p>${elenco}</p>${pistas}<button id="ir">${r < 2 ? "Próxima rodada" : "Ir para a votação"}</button>`, 2 + r);
+  iniciarTimer(90);
   clique("ir", () => r < 2 ? rodada(r + 1) : passar(0, 5, votar));
 }
 
 function votar(i) {
   const opcoes = jogadores.map((j, k) => k === i ? "" : `<button class="sec" data-v="${k}">${esc(j.nome)} (${j.p.papel})</button>`).join("");
   mostrar(`<h2>${esc(jogadores[i].nome)}, ${caso.pergunta}</h2>${opcoes}`, 5);
-  tela.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
-    votos.push(Number(b.dataset.v));
+  tela.querySelectorAll("[data-v]").forEach(b => b.onclick = () => confirmar(i, Number(b.dataset.v)));
+}
+
+function confirmar(i, k) {
+  const t0 = Date.now();
+  mostrar(`<div class="centro"><h2>Confirmar voto em ${esc(jogadores[k].nome)}?</h2><p>Depois de confirmar, não dá para mudar.</p><button id="sim">Confirmar voto</button><button class="sec" id="nao">Voltar</button></div>`, 5);
+  clique("nao", () => votar(i));
+  clique("sim", () => {
+    if (Date.now() - t0 < 400) return;
+    votos[i] = k;
     if (i < 3) return passar(i + 1, 5, votar);
     mostrar(`<div class="centro"><h2>Votos lacrados</h2><p>Coloquem o celular no centro da mesa.</p><button id="ir">Revelar culpado</button></div>`, 5);
     clique("ir", revelar);
   });
 }
 
+// ---- Revelação em 3 etapas ----
 function revelar() {
   emJogo = false;
   const total = jogadores.map((_, k) => votos.filter(v => v === k).length);
   const c = jogadores.findIndex(j => j.p.culpado);
   // Pego somente se for o único mais votado
   const pego = total.every((t, k) => k === c || t < total[c]);
-  const placar = jogadores.map((j, k) => `${esc(j.nome)}: ${total[k]} voto(s)`).join("<br>");
-  mostrar(`<div class="centro"><h2 class="suspense">A pessoa culpada é...</h2><p class="titulo carimbo">${esc(jogadores[c].nome)}</p><h2>${pego ? "Os inocentes venceram!" : "Fuga perfeita!"}</h2><p>${placar}</p></div><div class="pista">${preencher(caso.solucao)}</div><button id="ir">Nova partida</button>`, 6);
-  clique("ir", inicio);
+  jogadores.forEach((j, k) => { if (k === c) { if (!pego) pontuar(j.nome, 2); } else if (pego) pontuar(j.nome, 1); });
+
+  const etapa1 = () => {
+    mostrar(`<div class="centro"><h2 class="suspense">A pessoa culpada é...</h2><p class="titulo carimbo">${esc(jogadores[c].nome)}</p><p>${jogadores[c].p.papel}</p><div class="tarde"><button id="ir">Continuar</button></div></div>`, 6);
+    clique("ir", etapa2);
+  };
+  const etapa2 = () => {
+    mostrar(`<h2>A pista decisiva</h2><div class="pista">${preencher(caso.decisiva)}</div><p>Os outros três suspeitos tinham álibi confirmado.</p><button id="ir">Continuar</button>`, 6);
+    clique("ir", etapa3);
+  };
+  const etapa3 = () => {
+    const linhas = jogadores.map((j, k) => `<li><span>${esc(j.nome)}</span><b>${total[k]} voto(s)</b></li>`).join("");
+    mostrar(`<div class="centro"><h2>${pego ? "Os inocentes venceram!" : "Fuga perfeita!"}</h2><p>${pego ? "Cada inocente ganhou 1 ponto." : esc(jogadores[c].nome) + " ganhou 2 pontos."}</p></div><h2>Votos</h2><ol class="placar">${linhas}</ol><h2>Placar geral</h2>${placarHtml()}<button id="ir">Nova partida</button>`, 6);
+    clique("ir", inicio);
+  };
+  etapa1();
 }
 
 window.addEventListener("beforeunload", e => { if (emJogo) e.preventDefault(); });
