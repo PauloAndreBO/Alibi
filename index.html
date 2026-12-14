@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141a33">
 <title>Álibi</title>
-<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 :root{--noite:#141a33;--painel:#212a4d;--papel:#e8d29a;--tinta:#2a2118;--luz:#ffd166;--carimbo:#b8323b;--texto:#eef0fa}
 *{box-sizing:border-box;margin:0}
@@ -38,37 +38,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @keyframes bater{from{opacity:0;transform:scale(3) rotate(15deg)}}
 @keyframes sumir{to{opacity:.35}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+/* prova-v1 */
 .timer{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--painel);border-radius:10px;padding:8px 12px;margin:10px 0}
-.tempo{font:1.5rem "Special Elite",Courier,monospace}
+.tempo{font:1.5rem Limelight,Georgia,serif}
 button.mini{width:auto;margin:0;padding:8px 14px}
 .timer.fim{outline:2px solid var(--carimbo)}
 .placar{list-style:none;padding:0;margin:0 0 14px}
-.placar li{display:flex;justify-content:space-between;background:var(--painel);border-radius:8px;padding:10px 14px;margin-bottom:6px}
+.placar li{display:flex;justify-content:space-between;gap:8px;background:var(--painel);border-radius:8px;padding:10px 14px;margin-bottom:6px}
 .tarde{animation:surgir .01s 2.4s both}
-@keyframes surgir{from{opacity:0;visibility:hidden}}/* estilo-v2 */
-body{font-family:"Special Elite",Courier,monospace;background:conic-gradient(from 180deg at 50% -8%,transparent 135deg,#ffd16622 165deg,#ffd16638 180deg,#ffd16622 195deg,transparent 225deg),radial-gradient(ellipse 90% 55% at 50% 0,#3d4672,transparent),var(--noite);background-attachment:fixed}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>")}
-h1,h2,h3,.carimbo{font-family:Limelight,Georgia,serif;font-weight:400}
-h1{letter-spacing:.04em;text-shadow:0 0 28px #ffd16688,0 3px 0 #8a5a00}
-h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px dashed #ffd16655}
-.centro h2{border:0}
-button{box-shadow:0 4px 0 #b98a1d,0 10px 18px #0006;transition:transform .1s,box-shadow .1s}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 #b98a1d}
-button.sec{border:1px solid #4a568f;box-shadow:0 4px 0 #0e1330,0 10px 18px #0006}
-button.sec:active{box-shadow:0 1px 0 #0e1330}
-button.mini,.carta,.carta:active{box-shadow:none;transform:none}
-input:focus{border-color:var(--luz);box-shadow:0 0 0 3px #ffd16633}
-#barra{background:linear-gradient(90deg,#ffb703,#ffd166);box-shadow:0 0 12px #ffd166}
-.tempo{text-shadow:0 0 12px #ffd16688}
-.pista{position:relative;background:repeating-linear-gradient(#e8d29a,#e8d29a 27px,#d9c186 28px);padding:20px 16px 14px;transform:rotate(-.6deg)}
-.pista:nth-child(even){transform:rotate(.7deg)}
-.pista::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#b8323b);box-shadow:0 3px 4px #0008}
-.verso{background:repeating-linear-gradient(#e8d29a,#e8d29a 27px,#d9c186 28px)}
-.verso h3{font-family:Limelight,Georgia,serif}
-.frente::before{content:"🔍";font-size:3.4rem;display:block}
-.placar li:first-child{box-shadow:inset 4px 0 var(--luz)}
-#tela>*{animation:entra .3s both}
-@keyframes entra{from{opacity:0;transform:translateY(8px)}}.mudo{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));right:10px;width:auto;margin:0;padding:6px 10px;z-index:5;background:var(--painel);color:var(--texto);box-shadow:none}</style>
+@keyframes surgir{from{opacity:0;visibility:hidden}}
+.mudo{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));right:10px;width:auto;margin:0;padding:6px 10px;z-index:5;background:var(--painel);color:var(--texto);box-shadow:none}
+.tag{display:inline-block;font-size:.8rem;background:var(--tinta);color:var(--papel);border-radius:4px;padding:2px 8px;margin:0 4px 6px 0}
+.sub{font-size:.9rem;opacity:.85;margin:14px 0 4px}</style>
 </head>
 <body>
 <header id="progresso" hidden><div class="trilho"><div id="barra"></div></div><p id="fase"></p></header>
@@ -100,52 +81,23 @@ const CASOS = {"casos":[
 {"papel":"Cerimonialista","segredo":"Você correu ao carro porque esqueceu as alianças.","objetivo":"Não admita o esquecimento.","motivo":"Você trocou a música para ganhar tempo.","mentira":"diga que foi ao carro buscar as alianças.","suspeita":"{n} pediu para atrasar a cerimônia.","alibi":"A câmera da rua mostra {n} revirando o carro das 17h58 às 18h12.","furo":"O carro de {n} não foi aberto depois das 17h00."},
 {"papel":"Confeiteiro(a)","segredo":"Você ficou na câmara fria consertando o bolo que amassou.","objetivo":"Não conte que o bolo amassou.","motivo":"Você trocou a música porque o bolo não estava pronto.","mentira":"diga que estava na câmara fria.","suspeita":"{n} rondou a mesa de som às 17h30.","alibi":"O sensor da porta confirma {n} na câmara fria das 17h50 às 18h15.","furo":"A câmara fria ficou trancada e vazia desde as 17h30, apesar do que {n} conta."},
 {"papel":"Juiz(a) de paz","segredo":"Você parou para comer pastel e perdeu a hora.","objetivo":"Culpe o trânsito.","motivo":"Você trocou a música porque não aguenta mais marcha nupcial.","mentira":"diga que estava comendo pastel.","suspeita":"{n} já disse que detesta marcha nupcial.","alibi":"A câmera da pastelaria mostra {n} lá até as 18h20.","furo":"A pastelaria onde {n} diz ter comido não abriu hoje."}]}
-,
-{"titulo":"A vaquinha do escritório","pergunta":"quem levou a vaquinha?",
-"introducao":"Sexta-feira, 15h00. A vaquinha do bolo de aniversário (R$ 380) estava na gaveta da copa. Às 15h20, a gaveta estava vazia.",
-"fatos":["O dinheiro sumiu entre 15h00 e 15h20.","A gaveta não foi arrombada: abriu com uma chave comum, que todos têm.","Nada mais foi mexido na copa."],
-"personagens":[
-{"papel":"Estagiário(a)","segredo":"Você passou a tarde no depósito jogando no celular, escondido(a), porque ninguém te deu tarefa.","objetivo":"Evite contar do jogo.","motivo":"Você pegou o dinheiro para pagar uma conta urgente e pretendia repor na segunda.","mentira":"diga que estava no depósito, jogando no celular.","suspeita":"{n} foi visto(a) rondando a copa às 14h55.","alibi":"A câmera do depósito mostra {n} jogando no celular das 15h00 às 15h20.","furo":"A câmera do depósito não mostra {n} em nenhum momento das 15h00 às 15h20."},
-{"papel":"Contador(a)","segredo":"Você ficou na sala 2 devorando um pacote inteiro de biscoitos recheados.","objetivo":"Evite falar dos biscoitos.","motivo":"Você pegou a vaquinha por impulso, para cobrir um erro na planilha, e pretendia repor.","mentira":"diga que ficou trabalhando na sala 2.","suspeita":"{n} comentou que a gaveta da copa era mal guardada.","alibi":"O sensor da porta da sala 2 mostra a porta fechada, com {n} dentro, das 15h00 às 15h20.","furo":"O sensor da porta da sala 2 mostra a sala vazia das 15h00 às 15h20, e {n} não estava lá."},
-{"papel":"Analista de TI","segredo":"Você ficou numa ligação longa com o suporte do roteador, que não resolveu nada.","objetivo":"Não admita que o roteador continua quebrado.","motivo":"Você pegou a vaquinha para comprar um roteador novo e virar o herói da firma.","mentira":"diga que estava em ligação com o suporte do roteador.","suspeita":"{n} reclamou que ninguém valoriza o setor de TI.","alibi":"A operadora registrou uma ligação de {n} para o suporte das 15h00 às 15h20.","furo":"A operadora não registra nenhuma ligação de {n} entre 15h00 e 15h20."},
-{"papel":"Gerente","segredo":"Você estava no carro, no estacionamento, em videochamada com um concorrente, atrás de outro emprego.","objetivo":"Esconda a entrevista.","motivo":"Você pegou a vaquinha para pagar a própria festa de despedida.","mentira":"diga que estava no carro, ao telefone.","suspeita":"{n} foi o(a) último(a) a sair da copa antes das 15h00.","alibi":"A câmera do estacionamento mostra {n} no carro, em videochamada, das 15h00 às 15h20.","furo":"A câmera do estacionamento mostra o carro de {n} vazio das 15h00 às 15h20."}]},
-{"titulo":"A última pizza da estação Orion","pergunta":"quem comeu a pizza?",
-"introducao":"Estação Orion, 04h00 do ciclo noturno. A última pizza congelada estava no freezer. Às 04h20, só restava a caixa vazia.",
-"fatos":["A pizza sumiu entre 04h00 e 04h20.","O freezer estava em manutenção e não registrou quem o abriu.","Só estas quatro pessoas estavam acordadas."],
-"personagens":[
-{"papel":"Capitão(ã)","segredo":"Você estava na cabine de comando, no rádio, falando com a família lá na Terra.","objetivo":"Não mostre que está com saudade.","motivo":"Você sentiu falta de pizza de verdade e aproveitou o freezer em manutenção.","mentira":"diga que falava com a família pelo rádio.","suspeita":"{n} disse que liderar missão dá muita fome.","alibi":"O rádio de longa distância registra uma chamada de {n} para a Terra das 04h00 às 04h20.","furo":"O rádio de longa distância não registra nenhuma transmissão de {n} entre 04h00 e 04h20."},
-{"papel":"Engenheiro(a)","segredo":"Você estava na casa de máquinas consertando uma falha elétrica que você mesmo(a) causou.","objetivo":"Não conte que a falha foi sua.","motivo":"Você derrubou o freezer sem querer e comeu a pizza antes que descongelasse.","mentira":"diga que consertava a falha na casa de máquinas.","suspeita":"{n} sabe desligar o freezer pelo painel.","alibi":"O robô de manutenção filmou {n} soldando fios na casa de máquinas das 04h00 às 04h20.","furo":"O robô de manutenção filmou a casa de máquinas vazia das 04h00 às 04h20, sem {n}."},
-{"papel":"Médico(a)","segredo":"Você estava na enfermaria tirando um cochilo escondido, de touca de dormir.","objetivo":"Diga que era uma pausa técnica.","motivo":"Você estava de dieta há semanas e não resistiu à pizza.","mentira":"diga que descansava na enfermaria.","suspeita":"{n} foi visto(a) lendo uma receita de molho.","alibi":"O monitor da enfermaria registra {n} deitado(a) na maca, com batimentos calmos, das 04h00 às 04h20.","furo":"O monitor da enfermaria ficou desligado e a maca de {n} estava arrumada das 04h00 às 04h20."},
-{"papel":"Botânico(a)","segredo":"Você estava na estufa conversando com os tomates para que cresçam mais rápido.","objetivo":"Finja que era uma medição científica.","motivo":"Você queria testar um tomate da estufa na pizza e acabou comendo tudo.","mentira":"diga que media as plantas na estufa.","suspeita":"{n} tinha molho de tomate na manga do uniforme.","alibi":"As câmeras da estufa mostram {n} conversando com os tomates das 04h00 às 04h20.","furo":"As câmeras da estufa mostram os tomates sozinhos das 04h00 às 04h20, sem {n}."}]},
-{"titulo":"A fantasia de unicórnio","pergunta":"quem levou o unicórnio?",
-"introducao":"Baile de fantasias do bairro. A fantasia de unicórnio, favorita ao prêmio, estava no varal. Às 22h15, só restava o cabide.",
-"fatos":["A fantasia sumiu entre 22h00 e 22h15.","O concurso de fantasias começa às 22h30.","O varal fica ao lado da pista de dança."],
-"personagens":[
-{"papel":"Pirata","segredo":"Você ficou preso(a) na porta do banheiro com a perna de pau, na fila.","objetivo":"Evite contar que a perna de pau emperrou.","motivo":"Você achou o unicórnio imbatível e queria vencer o concurso.","mentira":"diga que estava na fila do banheiro.","suspeita":"{n} tem purpurina no chapéu.","alibi":"A fila do banheiro inteira jura que {n} ficou preso(a) na porta das 22h00 às 22h15.","furo":"A fila do banheiro jura que ninguém viu {n} por ali entre 22h00 e 22h15."},
-{"papel":"Palhaço(a)","segredo":"Você estava no palco fazendo bichinhos de balão para as crianças.","objetivo":"Finja que foi tudo improvisado.","motivo":"Você queria entrar de surpresa no concurso vestido(a) de unicórnio.","mentira":"diga que fazia balões no palco.","suspeita":"{n} comentou que o unicórnio tinha o tamanho ideal.","alibi":"Dezenas de fotos mostram {n} fazendo balões no palco das 22h00 às 22h15.","furo":"As fotos do palco das 22h00 às 22h15 não mostram {n} em lugar nenhum."},
-{"papel":"Bruxo(a)","segredo":"Você estava na cozinha mexendo o caldo verde da festa, sem parar.","objetivo":"Não deixe ninguém saber que era só caldo.","motivo":"Você apostou com o Seu Juca que ganharia o concurso.","mentira":"diga que mexia o caldo verde na cozinha.","suspeita":"{n} foi visto(a) rindo sozinho(a) perto do varal.","alibi":"A cozinheira jura que {n} mexeu o caldo verde sem parar das 22h00 às 22h15.","furo":"O caldo verde queimou no fundo da panela: {n} não mexeu nele nesse horário."},
-{"papel":"Super-herói(na)","segredo":"Você estava no telhado, resgatando o gato da vizinha.","objetivo":"Não conte que tem medo de altura.","motivo":"Você queria dar um susto nos amigos usando o chifre do unicórnio.","mentira":"diga que resgatava o gato no telhado.","suspeita":"{n} foi visto(a) carregando uma escada.","alibi":"A vizinha filmou {n} resgatando o gato do telhado das 22h00 às 22h15.","furo":"A vizinha filmou o telhado das 22h00 às 22h15 e {n} não aparece em nenhuma cena."}]}]}.casos;
+]}.casos;
 const CHAVE = "alibi-placar-v1";
 const tela = document.getElementById("tela");
 const FASES = ["Jogadores", "Cartas secretas", "Rodada 1", "Rodada 2", "Rodada 3", "Votação", "Revelação"];
-let base, caso, jogadores = [], votos = [], emJogo = false, nomesSalvos = [], tm = null;
+const PERG = ["o que você viu que ninguém mais percebeu?", "em uma frase, onde você estava?", "quem parece menos suspeito(a), e por quê?", "que detalhe só quem estava lá saberia?", "em quem você não confia agora?"];
+const ICO = { alibi: "✅ Álibi", furo: "⚠️ Furo na história", vazia: "❓ Prova sumida" };
+let B, c, P = [], lupas = [], sab = {}, est = [], quadro = [], log = [], votos = [], desl = 0;
+let emJogo = false, nomesSalvos = [], tm = null, mudo = false, ac;
 
-let falsa = null;
-let mudo = false, ac;
+const esc = t => t.replace(/[&<>"']/g, x => `&#${x.charCodeAt(0)};`);
+const sorteio = n => Math.floor(Math.random() * n);
+const embaralhar = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const r = sorteio(i + 1); [a[i], a[r]] = [a[r], a[i]]; } return a; };
+const tx = (t, s) => t.replaceAll("{n}", `<b>${esc(P.find(x => x.s === s).nome)}</b> (${B.personagens[s].papel})`);
+
+// ---- Sons ----
 try { mudo = localStorage.getItem("alibi-mudo") === "1"; } catch {}
-function tom(f, d = .15, tipo = "sine", t0 = 0, vol = .12) {
-  if (mudo) return;
-  try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    if (ac.state === "suspended") ac.resume();
-    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + t0;
-    o.type = tipo; o.frequency.value = f;
-    g.gain.setValueAtTime(vol, t);
-    g.gain.exponentialRampToValueAtTime(.0001, t + d);
-    o.connect(g); g.connect(ac.destination);
-    o.start(t); o.stop(t + d);
-  } catch {}
-}
+const tom = (f, d = .15, tp = "sine", t0 = 0, v = .1) => { if (mudo) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + t0; o.type = tp; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d); } catch {} };
 const som = {
   toque: () => tom(520, .06, "triangle", 0, .06),
   virar: () => { tom(220, .12, "sawtooth", 0, .05); tom(330, .15, "triangle", .08); },
@@ -155,39 +107,22 @@ const som = {
   derrota: () => [392, 330, 262, 196].forEach((f, i) => tom(f, .3, "sawtooth", i * .15, .07))
 };
 const bm = document.createElement("button");
-bm.className = "mudo";
-bm.setAttribute("aria-label", "Ligar ou desligar o som");
-const rotulo = () => { bm.textContent = mudo ? "🔇" : "🔊"; };
-rotulo();
-bm.onclick = () => { mudo = !mudo; try { localStorage.setItem("alibi-mudo", mudo ? "1" : "0"); } catch {} rotulo(); };
+bm.className = "mudo"; bm.setAttribute("aria-label", "Ligar ou desligar o som");
+const rot = () => { bm.textContent = mudo ? "🔇" : "🔊"; }; rot();
+bm.onclick = () => { mudo = !mudo; try { localStorage.setItem("alibi-mudo", mudo ? "1" : "0"); } catch {} rot(); };
 document.body.appendChild(bm);
-document.addEventListener("click", e => {
-  const b = e.target.closest("button");
-  if (b && !b.classList.contains("mudo") && !b.classList.contains("carta")) som.toque();
-});
-const esc = t => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const sorteio = n => Math.floor(Math.random() * n);
-const preencher = t => t.replace(/\{(\d)\}/g, (_, i) => {
-  const p = caso.personagens[i];
-  return `<b>${esc(jogadores.find(j => j.p === p).nome)}</b> (${p.papel})`;
-});
+document.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.classList.contains("mudo") && !b.classList.contains("carta")) som.toque(); });
 
-// ---- Placar acumulado (localStorage) ----
+// ---- Placar acumulado ----
 function lerPlacar() { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { return {}; } }
 function gravarPlacar(p) { try { localStorage.setItem(CHAVE, JSON.stringify(p)); } catch {} }
-function pontuar(nome, pts) {
-  const p = lerPlacar(), k = "j:" + nome.toLowerCase();
-  p[k] = { nome: p[k]?.nome || nome, pts: (p[k]?.pts || 0) + pts };
-  gravarPlacar(p);
-}
+function pontuar(nome, pts) { const p = lerPlacar(), k = "j:" + nome.toLowerCase(); p[k] = { nome: p[k]?.nome || nome, pts: (p[k]?.pts || 0) + pts }; gravarPlacar(p); }
 function placarHtml() {
   const l = Object.values(lerPlacar()).sort((a, b) => b.pts - a.pts);
-  return l.length
-    ? `<ol class="placar">` + l.map(x => `<li><span>${esc(x.nome)}</span><b>${x.pts}</b></li>`).join("") + `</ol>`
-    : `<p class="centro">Nenhuma partida ainda.</p>`;
+  return l.length ? `<ol class="placar">` + l.map(x => `<li><span>${esc(x.nome)}</span><b>${x.pts}</b></li>`).join("") + `</ol>` : `<p class="centro">Nenhuma partida ainda.</p>`;
 }
 
-// ---- Timer: sempre limpo ao trocar de tela ----
+// ---- Timer ----
 function limparTimer() { if (tm) { clearInterval(tm.id); tm = null; } }
 function iniciarTimer(seg, aoFim) {
   limparTimer();
@@ -195,37 +130,19 @@ function iniciarTimer(seg, aoFim) {
   box.classList.remove("fim");
   box.innerHTML = `<span class="tempo" id="tempo"></span><button class="sec mini" id="pausa">Pausar</button>`;
   const t = tm = { resta: seg, fimEm: Date.now() + seg * 1000, pausado: false, id: 0 };
-  const tempo = document.getElementById("tempo"), pausa = document.getElementById("pausa");
-  const desenhar = () => tempo.textContent = `${Math.floor(t.resta / 60)}:${String(t.resta % 60).padStart(2, "0")}`;
+  const el = document.getElementById("tempo"), pausa = document.getElementById("pausa");
+  const desenhar = () => { el.textContent = `${Math.floor(t.resta / 60)}:${String(t.resta % 60).padStart(2, "0")}`; };
   desenhar();
   t.id = setInterval(() => {
     if (t.pausado) return;
     t.resta = Math.max(0, Math.ceil((t.fimEm - Date.now()) / 1000));
     desenhar();
-    if (t.resta === 0) {
-      limparTimer();
-      box.classList.add("fim");
-      box.innerHTML = `<span class="tempo">Tempo esgotado</span>`;
-      som.fim(); if (aoFim) aoFim();
-    }
+    if (!t.resta) { limparTimer(); box.classList.add("fim"); box.innerHTML = `<span class="tempo">Tempo esgotado</span>`; som.fim(); if (aoFim) aoFim(); }
   }, 250);
   pausa.onclick = () => {
     t.pausado = !t.pausado;
-    if (t.pausado) t.resta = Math.max(0, Math.ceil((t.fimEm - Date.now()) / 1000));
-    else t.fimEm = Date.now() + t.resta * 1000;
+    if (t.pausado) t.resta = Math.max(0, Math.ceil((t.fimEm - Date.now()) / 1000)); else t.fimEm = Date.now() + t.resta * 1000;
     pausa.textContent = t.pausado ? "Retomar" : "Pausar";
-  };
-}
-
-// Sorteia o culpado e monta cartas, pistas e pista decisiva coerentes
-function montar(h) {
-  const c = sorteio(4), ps = h.personagens;
-  const f = (t, i) => t.replaceAll("{n}", `{${i}}`);
-  return {
-    titulo: h.titulo, introducao: h.introducao, pergunta: h.pergunta,
-    personagens: ps.map((p, i) => ({ papel: p.papel, culpado: i === c, segredo: i === c ? p.motivo : p.segredo, objetivo: i === c ? "Minta: " + p.mentira : p.objetivo })),
-    rodadas: [h.fatos, ps.map((p, i) => f(p.suspeita, i)), ps.map((p, i) => f(i === c ? p.furo : p.alibi, i))],
-    decisiva: f(ps[c].furo, c)
   };
 }
 
@@ -239,22 +156,25 @@ function mostrar(html, fase) {
   }
   window.scrollTo(0, 0);
 }
-const clique = (id, fn) => document.getElementById(id).onclick = fn;
+const clique = (id, fn) => { document.getElementById(id).onclick = fn; };
+
+// Prova de um suspeito: o culpado mostra o furo; adulterações mudam o resultado
+function prova(s) {
+  const e = est[s];
+  if (e.ap) return { tipo: "vazia", txt: "A prova desapareceu. Não dá para concluir nada." };
+  return (s === c || e.pl) ? { tipo: "furo", txt: tx(B.personagens[s].furo, s) } : { tipo: "alibi", txt: tx(B.personagens[s].alibi, s) };
+}
 
 function inicio() {
   emJogo = false;
-  mostrar(`<h1>Álibi</h1><p class="centro">4 pessoas, 1 celular. Escolham a história.</p>` +
+  mostrar(`<h1>Álibi</h1><p class="centro">4 pessoas, 1 celular. Provas, sabotagem e dedução.</p>` +
     CASOS.map((h, i) => `<button class="sec" data-h="${i}">${h.titulo}</button>`).join("") +
     `<h2>Placar geral</h2>${placarHtml()}<button class="sec" id="zerar">Zerar placar</button>`);
-  tela.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { base = CASOS[b.dataset.h]; nomes(); });
-  const z = document.getElementById("zerar");
-  let pronto = false;
+  tela.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { B = CASOS[b.dataset.h]; nomes(); });
+  const z = document.getElementById("zerar"); let pronto = false;
   z.onclick = () => {
-    if (!pronto) {
-      pronto = true;
-      z.textContent = "Toque de novo para apagar tudo";
-      setTimeout(() => { pronto = false; z.textContent = "Zerar placar"; }, 4000);
-    } else { gravarPlacar({}); inicio(); }
+    if (!pronto) { pronto = true; z.textContent = "Toque de novo para apagar tudo"; setTimeout(() => { pronto = false; z.textContent = "Zerar placar"; }, 4000); }
+    else { gravarPlacar({}); inicio(); }
   };
 }
 
@@ -263,92 +183,109 @@ function nomes() {
   mostrar(`<h2>Quem vai investigar?</h2><p>Até 12 caracteres por nome.</p>${campos}<p class="erro" id="erro" role="alert"></p><button id="ir">Distribuir cartas</button>`, 0);
   clique("ir", () => {
     const lista = [...tela.querySelectorAll("input")].map(i => i.value.trim());
-    if (lista.some(n => !n) || new Set(lista.map(n => n.toLowerCase())).size < 4) {
-      document.getElementById("erro").textContent = "Preencha os 4 nomes, sem repetir.";
-      return;
-    }
+    if (lista.some(n => !n) || new Set(lista.map(n => n.toLowerCase())).size < 4) { document.getElementById("erro").textContent = "Preencha os 4 nomes, sem repetir."; return; }
     nomesSalvos = lista;
-    caso = montar(base);
-    votos = [];
-    const papeis = [...caso.personagens];
-    for (let i = 3; i > 0; i--) {
-      const r = sorteio(i + 1);
-      [papeis[i], papeis[r]] = [papeis[r], papeis[i]];
-    }
-    jogadores = lista.map((nome, i) => ({ nome, p: papeis[i] }));
-    const inoc = jogadores.map((_, k) => k).filter(k => !jogadores[k].p.culpado);
-    const a = inoc[sorteio(3)];
-    let b = a;
-    while (b === a) b = inoc[sorteio(3)];
-    falsa = { a, b };
-    emJogo = true;
-    mostrar(`<h2>${caso.titulo}</h2><p>${caso.introducao}</p><button id="ir">Ver cartas</button>`, 1);
+    c = sorteio(4);
+    const ord = embaralhar([0, 1, 2, 3]);
+    P = lista.map((nome, k) => ({ nome, s: ord[k] }));
+    lupas = [2, 2, 2, 2]; sab = { ap: true, pl: true };
+    est = [0, 1, 2, 3].map(() => ({ ap: false, pl: false }));
+    quadro = []; log = []; votos = []; desl = sorteio(4); emJogo = true;
+    mostrar(`<h2>${B.titulo}</h2><p>${B.introducao}</p><div class="pista"><b>Como investigar:</b> em cada rodada, cada pessoa recebe o celular em segredo e pode examinar um suspeito (2 lupas por jogador na partida). A prova pode ser publicada no quadro, que todos veem, ou guardada para você contar do seu jeito. Depois, discutam e votem. Cuidado: o culpado pode apagar ou plantar provas.</div><button id="ir">Ver cartas</button>`, 1);
     clique("ir", () => passar(0, 1, carta));
   });
 }
 
 function passar(i, fase, depois) {
-  const nome = esc(jogadores[i].nome), t0 = Date.now();
+  const nome = esc(P[i].nome), t0 = Date.now();
   mostrar(`<div class="centro"><h2>Passe o celular para ${nome}</h2><p>Os outros não podem olhar.</p><button id="ir">Sou ${nome}</button></div>`, fase);
-  // Ignora toque duplo logo após a troca de tela
   clique("ir", () => { if (Date.now() - t0 > 400) depois(i); });
 }
 
 function carta(i) {
+  const s = P[i].s, ps = B.personagens[s], eh = s === c;
   mostrar(`<div class="timer" id="timer"><span>Você terá 30 s para ler.</span></div><button class="carta" id="carta" aria-label="Virar carta"><div class="miolo"><div class="face frente"><p class="titulo">Confidencial</p><p>Toque para virar</p></div><div class="face verso" id="verso"></div></div></button><button id="ir" hidden>Esconder e continuar</button>`, 1);
-  const el = document.getElementById("carta"), verso = document.getElementById("verso");
-  const ir = document.getElementById("ir"), box = document.getElementById("timer");
-  const p = jogadores[i].p;
+  const el = document.getElementById("carta"), verso = document.getElementById("verso"), ir = document.getElementById("ir"), box = document.getElementById("timer");
   const limpar = () => setTimeout(() => { if (!el.classList.contains("virada")) verso.innerHTML = ""; }, 700);
   const fechar = () => { el.classList.remove("virada"); limpar(); el.disabled = true; ir.hidden = false; };
   el.onclick = () => {
-    if (el.classList.toggle("virada")) { navigator.vibrate?.(40); som.virar();
-      verso.innerHTML = `<h3>${p.papel}</h3><p><b>${p.culpado ? "Você tem culpa no cartório." : "Você é inocente."}</b></p><p>${p.segredo}</p><p>${p.objetivo}</p>${i === falsa.a ? `<p><b>Pista falsa:</b> na rodada 2, diga em voz alta que viu <b>${esc(jogadores[falsa.b].nome)}</b> agindo de forma estranha. Não é verdade: é para confundir. Você ganha 1 ponto se essa pessoa receber 2 votos ou mais.</p>` : ""}`;
+    if (el.classList.toggle("virada")) {
+      navigator.vibrate?.(40); som.virar();
+      verso.innerHTML = `<h3>${ps.papel}</h3><p><b>${eh ? "Você é culpado(a)." : "Você é inocente."}</b></p><p>${eh ? ps.motivo : ps.segredo}</p><p>${eh ? "Minta: " + ps.mentira : ps.objetivo}</p><p><b>Investigação:</b> você tem 2 lupas para examinar suspeitos nas rodadas.</p>${eh ? "<p><b>Sabotagem (1 uso de cada):</b> apagar a sua própria prova ou plantar uma prova falsa em um inocente.</p>" : ""}`;
       ir.hidden = false;
       iniciarTimer(30, fechar);
-    } else {
-      limparTimer();
-      box.innerHTML = `<span>Carta escondida.</span>`;
-      limpar();
-    }
+    } else { limparTimer(); box.innerHTML = `<span>Carta escondida.</span>`; limpar(); }
   };
-  clique("ir", () => i < 3 ? passar(i + 1, 1, carta) : rodada(0));
+  clique("ir", () => i < 3 ? passar(i + 1, 1, carta) : vez(0, 0));
 }
 
-const PERGUNTAS = [
-  "o que você estava segurando nas mãos na hora do crime?",
-  "qual foi a primeira coisa que você fez ao notar que algo estava errado?",
-  "conte, em uma frase, onde você estava.",
-  "quem aqui parece o(a) menos suspeito(a), e por quê?",
-  "diga um detalhe que só quem estava lá saberia.",
-  "quem estava mais perto de você naquele momento?",
-  "se tivesse que apostar agora, quem mentiu mais até aqui?",
-  "o que você viu que ninguém mais percebeu?"
-];
-let desl = 0;
-function interrogatorio(r) {
-  if (r === 0) desl = sorteio(4);
-  const j = jogadores[(desl + r) % 4];
-  return `<div class="pista"><b>Interrogatório do detetive:</b> ${esc(j.nome)}, ${PERGUNTAS[sorteio(PERGUNTAS.length)]} Responda em voz alta.</div>`;
+// ---- Rodadas: investigação secreta + discussão ----
+function vez(n, r) {
+  if (n === 4) return discutir(r);
+  const k = (n + r) % 4;
+  passar(k, 2 + r, () => agir(k, r, n));
 }
-function rodada(r) {
-  const elenco = jogadores.map(j => `${esc(j.nome)}: ${j.p.papel}`).join("<br>");
-  const pistas = caso.rodadas.slice(0, r + 1).map((lista, k) =>
-    `<h2>Pistas da rodada ${k + 1}</h2>` + lista.map(t => `<div class="pista">${preencher(t)}</div>`).join("")).reverse().join("");
-  mostrar(`<div class="timer" id="timer"></div>${interrogatorio(r)}<p>${caso.introducao}</p><p>${elenco}</p>${pistas}<button id="ir">${r < 2 ? "Próxima rodada" : "Ir para a votação"}</button>`, 2 + r);
+
+function feito(msg, prox, r) {
+  mostrar(`<div class="centro"><h2>Feito</h2><p>${msg}</p><button id="ir">Esconder e continuar</button></div>`, 2 + r);
+  clique("ir", prox);
+}
+
+function agir(k, r, n) {
+  const eh = P[k].s === c, prox = () => vez(n + 1, r);
+  const outros = [0, 1, 2, 3].filter(m => m !== k);
+  const b = (cls, attr, t) => `<button class="${cls}" ${attr}>${t}</button>`;
+  let h = `<h2>Investigação de ${esc(P[k].nome)}</h2><p>Rodada ${r + 1} de 3. Lupas restantes: <b>${lupas[k]}</b>.</p>`;
+  if (lupas[k] > 0) h += `<p class="sub">Examinar um suspeito (só você vê o resultado):</p>` + outros.map(m => b("sec", `data-e="${m}"`, `${esc(P[m].nome)} (${B.personagens[P[m].s].papel})`)).join("");
+  if (eh && (sab.ap || sab.pl)) h += `<p class="sub">Sabotagem (só você vê esta parte):</p>`;
+  if (eh && sab.ap) h += b("sec", 'id="ap"', "Apagar minha prova");
+  if (eh && sab.pl) h += outros.map(m => b("sec", `data-p="${m}"`, `Plantar prova em ${esc(P[m].nome)}`)).join("");
+  h += b("", 'id="pass"', lupas[k] > 0 ? "Passar a vez sem agir" : "Continuar");
+  mostrar(h, 2 + r);
+  tela.querySelectorAll("[data-e]").forEach(x => x.onclick = () => examinar(k, Number(x.dataset.e), r, prox));
+  tela.querySelectorAll("[data-p]").forEach(x => x.onclick = () => {
+    const m = Number(x.dataset.p);
+    est[P[m].s].pl = true; sab.pl = false;
+    log.push(`Rodada ${r + 1}: ${esc(P[k].nome)} (o culpado) plantou uma prova falsa em ${esc(P[m].nome)}.`);
+    feito(`Prova falsa plantada em <b>${esc(P[m].nome)}</b>. Quem examinar essa pessoa verá um furo.`, prox, r);
+  });
+  const ap = document.getElementById("ap");
+  if (ap) ap.onclick = () => {
+    est[c].ap = true; sab.ap = false;
+    log.push(`Rodada ${r + 1}: ${esc(P[k].nome)} (o culpado) apagou a própria prova.`);
+    feito("Sua prova foi apagada. Quem examinar você não vai concluir nada.", prox, r);
+  };
+  clique("pass", prox);
+}
+
+function examinar(k, m, r, prox) {
+  lupas[k]--;
+  const pr = prova(P[m].s);
+  log.push(`Rodada ${r + 1}: ${esc(P[k].nome)} examinou ${esc(P[m].nome)}. Resultado: ${ICO[pr.tipo]}.`);
+  mostrar(`<h2>Prova sobre ${esc(P[m].nome)}</h2><span class="tag">${ICO[pr.tipo]}</span><div class="pista">${pr.txt}</div><p>Só você viu isso. Publicada no quadro, a prova aparece com o seu nome e todos confiam nela.</p><button id="pub">Publicar no quadro</button><button class="sec" id="seg">Guardar em segredo</button>`, 2 + r);
+  clique("pub", () => { quadro.push({ por: k, m, r, tipo: pr.tipo, txt: pr.txt }); log[log.length - 1] += " Publicou."; prox(); });
+  clique("seg", prox);
+}
+
+function discutir(r) {
+  const elenco = P.map(p => `${esc(p.nome)}: ${B.personagens[p.s].papel}`).join("<br>");
+  const pistas = [...B.fatos, ...(r >= 1 ? P.map(p => tx(B.personagens[p.s].suspeita, p.s)) : [])].map(t => `<div class="pista">${t}</div>`).join("");
+  const qd = quadro.length ? quadro.map(e => `<div class="pista"><span class="tag">${ICO[e.tipo]}</span><span class="tag">Rodada ${e.r + 1}, por ${esc(P[e.por].nome)}</span><br>${e.txt}</div>`).join("") : `<p>Nenhuma prova publicada ainda.</p>`;
+  mostrar(`<div class="timer" id="timer"></div><div class="pista"><b>Interrogatório:</b> ${esc(P[(r + desl) % 4].nome)}, ${PERG[(r * 2 + desl) % PERG.length]} Responda em voz alta.</div><h2>Quadro de provas</h2>${qd}<h2>Pistas públicas</h2>${pistas}<p class="sub">${elenco}</p><button id="ir">${r < 2 ? "Próxima rodada" : "Ir para a votação"}</button>`, 2 + r);
   iniciarTimer(90);
-  clique("ir", () => r < 2 ? rodada(r + 1) : passar(0, 5, votar));
+  clique("ir", () => r < 2 ? vez(0, r + 1) : passar(0, 5, votar));
 }
 
+// ---- Votação ----
 function votar(i) {
-  const opcoes = jogadores.map((j, k) => k === i ? "" : `<button class="sec" data-v="${k}">${esc(j.nome)} (${j.p.papel})</button>`).join("");
-  mostrar(`<h2>${esc(jogadores[i].nome)}, ${caso.pergunta}</h2>${opcoes}`, 5);
+  const op = P.map((j, k) => k === i ? "" : `<button class="sec" data-v="${k}">${esc(j.nome)} (${B.personagens[j.s].papel})</button>`).join("");
+  mostrar(`<h2>${esc(P[i].nome)}, ${B.pergunta}</h2>${op}`, 5);
   tela.querySelectorAll("[data-v]").forEach(b => b.onclick = () => confirmar(i, Number(b.dataset.v)));
 }
 
 function confirmar(i, k) {
   const t0 = Date.now();
-  mostrar(`<div class="centro"><h2>Confirmar voto em ${esc(jogadores[k].nome)}?</h2><p>Depois de confirmar, não dá para mudar.</p><button id="sim">Confirmar voto</button><button class="sec" id="nao">Voltar</button></div>`, 5);
+  mostrar(`<div class="centro"><h2>Confirmar voto em ${esc(P[k].nome)}?</h2><p>Depois de confirmar, não dá para mudar.</p><button id="sim">Confirmar voto</button><button class="sec" id="nao">Voltar</button></div>`, 5);
   clique("nao", () => votar(i));
   clique("sim", () => {
     if (Date.now() - t0 < 400) return;
@@ -362,42 +299,38 @@ function confirmar(i, k) {
 // ---- Revelação em 3 etapas ----
 function revelar() {
   emJogo = false;
-  const total = jogadores.map((_, k) => votos.filter(v => v === k).length);
-  const c = jogadores.findIndex(j => j.p.culpado);
-  // Pego somente se for o único mais votado
-  const pego = total.every((t, k) => k === c || t < total[c]);
-  jogadores.forEach((j, k) => { if (k === c) { if (!pego) pontuar(j.nome, 2); } else if (pego) pontuar(j.nome, 1); });
+  const total = P.map((_, k) => votos.filter(v => v === k).length);
+  const cp = P.findIndex(p => p.s === c);
+  const pego = total.every((t, k) => k === cp || t < total[cp]);
+  const prov = quadro.find(e => e.m === cp && e.tipo === "furo");
+  const pts = P.map((_, k) => k === cp ? (pego ? 0 : 2) : (pego ? 1 + (prov ? 1 : 0) : 0));
+  P.forEach((p, k) => { if (pts[k]) pontuar(p.nome, pts[k]); });
 
-  const bonus = total[falsa.b] >= 2;
-  if (bonus) pontuar(jogadores[falsa.a].nome, 1);
-  const etapa1 = () => { navigator.vibrate?.([80, 60, 160]); setTimeout(som.carimbo, 1800);
-    mostrar(`<div class="centro"><h2 class="suspense">A pessoa culpada é...</h2><p class="titulo carimbo">${esc(jogadores[c].nome)}</p><p>${jogadores[c].p.papel}</p><div class="tarde"><button id="ir">Continuar</button></div></div>`, 6);
-    clique("ir", etapa2);
+  const e1 = () => {
+    navigator.vibrate?.([80, 60, 160]); setTimeout(som.carimbo, 1800);
+    mostrar(`<div class="centro"><h2>A pessoa culpada é...</h2><p class="carimbo">${esc(P[cp].nome)}</p><p>${B.personagens[c].papel}</p><div class="tarde"><button id="ir">Continuar</button></div></div>`, 6);
+    clique("ir", e2);
   };
-  const etapa2 = () => {
-    mostrar(`<h2>A pista decisiva</h2><div class="pista">${preencher(caso.decisiva)}</div><p>Os outros três suspeitos tinham álibi confirmado.</p><button id="ir">Continuar</button>`, 6);
-    clique("ir", etapa3);
+  const e2 = () => {
+    mostrar(`<h2>A prova decisiva</h2><div class="pista">${tx(B.personagens[c].furo, c)}</div><p>${prov ? `Estava no quadro, publicada por <b>${esc(P[prov.por].nome)}</b>.` : "Ninguém publicou essa prova: o caso ficou sem comprovação."}</p><h2>Relatório da investigação</h2>${log.length ? log.map(l => `<p class="sub">${l}</p>`).join("") : "<p>Ninguém investigou.</p>"}<button id="ir">Continuar</button>`, 6);
+    clique("ir", e3);
   };
-  const etapa3 = () => { pego ? som.vitoria() : som.derrota();
-    const linhas = jogadores.map((j, k) => `<li><span>${esc(j.nome)}</span><b>${total[k]} voto(s)</b></li>`).join("");
-    mostrar(`<div class="centro"><h2>${pego ? "Os inocentes venceram!" : "Fuga perfeita!"}</h2><p>${pego ? "Cada inocente ganhou 1 ponto." : esc(jogadores[c].nome) + " ganhou 2 pontos."}</p></div><h2>Pista falsa</h2><p>${esc(jogadores[falsa.a].nome)} tentou incriminar ${esc(jogadores[falsa.b].nome)}. ${bonus ? "Funcionou: +1 ponto." : "Não funcionou."}</p><h2>Detetives que acertaram</h2><p>${jogadores.filter((_, k) => votos[k] === c).map(j => esc(j.nome)).join(", ") || "Ninguém"}</p><h2>Votos</h2><ol class="placar">${linhas}</ol><h2>Placar geral</h2>${placarHtml()}<button id="ir">Repetir esta história</button><button class="sec" id="outra">Escolher outra história</button>`, 6);
-    clique("ir", () => nomes()); clique("outra", inicio);
+  const e3 = () => {
+    pego ? som.vitoria() : som.derrota();
+    const votosHtml = P.map((j, k) => `<li><span>${esc(j.nome)}</span><b>${total[k]} voto(s)</b></li>`).join("");
+    const ptsHtml = P.map((j, k) => `<li><span>${esc(j.nome)}</span><b>+${pts[k]}</b></li>`).join("");
+    const msg = pego ? (prov ? "Caso comprovado! Cada inocente ganha 2 pontos." : "O culpado foi pego, mas sem prova no quadro: cada inocente ganha 1 ponto.") : `${esc(P[cp].nome)} escapou e ganha 2 pontos.`;
+    mostrar(`<div class="centro"><h2>${pego ? "Os inocentes venceram!" : "Fuga perfeita!"}</h2><p>${msg}</p></div><h2>Votos</h2><ol class="placar">${votosHtml}</ol><h2>Pontos da partida</h2><ol class="placar">${ptsHtml}</ol><h2>Placar geral</h2>${placarHtml()}<button id="ir">Repetir esta história</button><button class="sec" id="outra">Escolher outra história</button>`, 6);
+    clique("ir", nomes); clique("outra", inicio);
   };
-  etapa1();
+  e1();
 }
 
 window.addEventListener("beforeunload", e => { if (emJogo) e.preventDefault(); });
-document.addEventListener("visibilitychange", () => {
-  const el = document.querySelector(".carta.virada");
-  if (document.hidden && el) el.click();
-});
+document.addEventListener("visibilitychange", () => { const el = document.querySelector(".carta.virada"); if (document.hidden && el) el.click(); });
 
 inicio();
 })();
 </script>
 </body>
 </html>
-
-
-
-
