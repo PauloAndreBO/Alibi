@@ -7,7 +7,7 @@ Nem todo mundo é inocente. Todo mundo tem uma história. Mas alguém está ment
 Ao longo de três rodadas, novas pistas são reveladas e os jogadores precisam investigar, discutir, defender seus álibis e descobrir quem é o verdadeiro culpado.
 
 🎮 Como funciona?
-Reúna os jogadores: quatro pessoas participam da investigação utilizando o mesmo dispositivo.
+Reúna os 4 jogadores: quatro pessoas participam da investigação utilizando o mesmo dispositivo.
 Distribua os personagens: cada jogador recebe aleatoriamente um papel e uma carta secreta.
 Investigue: pistas são reveladas progressivamente ao longo de três rodadas.
 Defenda seu álibi: os jogadores discutem as evidências, compartilham informações e tentam convencer os demais.
