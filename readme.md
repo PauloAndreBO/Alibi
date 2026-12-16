@@ -12,29 +12,29 @@
 2. **Cartas secretas:** o celular passa de mão em mão. Cada pessoa vira a própria carta, lê em segredo e passa adiante. A carta se fecha sozinha depois de 30 segundos.
 3. **Três rodadas de investigação.** Em cada uma, o celular passa por todos e cada pessoa faz a sua ação em segredo. Depois vem a discussão (90 segundos), com um interrogatório e o quadro de provas.
 4. **Defesa final:** cada jogador tem 15 segundos para se defender e dizer em quem desconfia. Essa fase pode ser pulada.
-5. **Votação secreta** e **revelação do culpado**, com a prova decisiva e o relatório da investigação.
+5. **Votação secreta:** cada jogador escolhe tantos nomes quanto há culpados. Depois vem a **revelação**, com as provas decisivas e o relatório da investigação.
 
 ## Papéis
 
 | Papel | Quantidade | O que faz |
 | --- | --- | --- |
-| Culpado | 1 | Mente, tem 1 sabotagem de cada tipo: apagar a própria prova, plantar prova falsa em alguém ou silenciar alguém. |
+| Culpado | 1 a 3 | Mente e tem 1 sabotagem de cada tipo: apagar a própria prova, plantar prova falsa em um inocente ou silenciar um inocente. Havendo mais de um culpado, eles se conhecem. |
 | Detetive | 1 | Único com lupa (1 por rodada). Examina um suspeito e decide se publica a prova no quadro. |
 | Médico | 1 | Protege uma pessoa por rodada contra a sabotagem. Se o culpado tentar sabotá-la, a tentativa falha e deixa um indício. |
 | Inocente comum | o restante | Recebe uma pista de testemunha: o álibi de outro inocente. Pode contá-la ou guardá-la. |
 
 ## Pontuação
 
-- **Culpado escapa:** o culpado ganha 2 pontos.
-- **Culpado é pego** (precisa ter *sozinho* o maior número de votos): cada inocente ganha 1 ponto, mais 1 se a prova decisiva estiver publicada no quadro.
-- **Bônus do detetive:** +1 se o culpado for pego com a prova publicada.
-- Em caso de empate na votação, o culpado escapa.
+- **Culpado escapa:** cada culpado que escapa ganha 2 pontos.
+- **Culpado é pego:** ele precisa estar entre os mais votados, sem empate na fronteira. Cada inocente ganha 1 ponto por culpado pego, mais 1 se a prova decisiva daquele culpado estiver publicada no quadro.
+- **Bônus do detetive:** +1 por culpado pego com a prova publicada.
+- Em caso de empate na fronteira da votação, os culpados escapam.
 - O placar geral fica salvo no navegador (por nome do jogador) e pode ser zerado na tela inicial.
 
 ## Recursos
 
 - 6 histórias, cada uma com 8 personagens (cada partida sorteia os personagens em jogo).
-- Culpado, detetive e médico sorteados a cada partida.
+- Quantidade de culpados conforme o número de jogadores: 5 jogadores = 1, 6 e 7 = 2, 8 = 3. Culpados, detetive e médico sorteados a cada partida.
 - Cartas secretas que nunca ficam visíveis para o próximo jogador.
 - Temporizadores com pausa, sons sintetizados (com botão de mudo) e vibração.
 - Botão **Repetir esta história**, que mantém os nomes e sorteia novos papéis.
