@@ -1,97 +1,82 @@
-🕵️ Álibi
+# 🕵️ Álibi
 
-Nem todo mundo é inocente. Todo mundo tem uma história. Mas alguém está mentindo.
+> Nem todo mundo é inocente. Todo mundo tem uma história. Mas alguém está mentindo.
 
-Álibi é um jogo de dedução social para 4 jogadores utilizando apenas 1 celular. Cada participante recebe secretamente um personagem, com informações, segredos e objetivos próprios.
+**Álibi** é um jogo de mistério e dedução social para **5 a 8 jogadores**, jogado presencialmente em **um único celular** que passa de mão em mão. Cada partida tem um crime, um culpado sorteado, provas para investigar e sabotagens para atrapalhar.
 
-Ao longo de três rodadas, novas pistas são reveladas e os jogadores precisam investigar, discutir, defender seus álibis e descobrir quem é o verdadeiro culpado.
+🎮 **Jogue agora:** https://pauloandrebo.github.io/Alibi/
 
-🎮 Como funciona?
-Reúna os 4 jogadores: quatro pessoas participam da investigação utilizando o mesmo dispositivo.
-Distribua os personagens: cada jogador recebe aleatoriamente um papel e uma carta secreta.
-Investigue: pistas são reveladas progressivamente ao longo de três rodadas.
-Defenda seu álibi: os jogadores discutem as evidências, compartilham informações e tentam convencer os demais.
-Vote: cada participante escolhe quem acredita ser o culpado.
-Revele o mistério: descubra quem estava por trás do crime e confira o resultado da investigação.
-✨ Funcionalidades
-👥 Suporte para 4 jogadores em um único dispositivo.
-🎭 Distribuição aleatória de personagens.
-🔒 Cartas secretas com informações individuais.
-🔍 Sistema progressivo de pistas dividido em três rodadas.
-💬 Dinâmica de discussão e investigação entre os participantes.
-🗳️ Votação individual e secreta quanto à escolha do culpado.
-⚖️ Sistema de vitória baseado nos votos.
-🔄 Possibilidade de iniciar uma nova partida.
-📱 Interface responsiva, pensada para dispositivos móveis.
-🎨 Identidade visual temática inspirada em investigações e mistérios.
-🛠️ Tecnologias
+## Como funciona
 
-O projeto foi desenvolvido utilizando tecnologias web nativas:
+1. **Escolha a história** na tela inicial (são 6) e digite os nomes de 5 a 8 jogadores.
+2. **Cartas secretas:** o celular passa de mão em mão. Cada pessoa vira a própria carta, lê em segredo e passa adiante. A carta se fecha sozinha depois de 30 segundos.
+3. **Três rodadas de investigação.** Em cada uma, o celular passa por todos e cada pessoa faz a sua ação em segredo. Depois vem a discussão (90 segundos), com um interrogatório e o quadro de provas.
+4. **Defesa final:** cada jogador tem 15 segundos para se defender e dizer em quem desconfia. Essa fase pode ser pulada.
+5. **Votação secreta** e **revelação do culpado**, com a prova decisiva e o relatório da investigação.
 
-HTML5: estrutura da aplicação.
-CSS3: estilização, animações e responsividade.
-JavaScript: lógica do jogo, distribuição de personagens, gerenciamento das rodadas, votação e revelação do resultado.
+## Papéis
 
-Não utiliza frameworks ou dependências externas para executar a lógica do jogo.
+| Papel | Quantidade | O que faz |
+| --- | --- | --- |
+| Culpado | 1 | Mente, tem 1 sabotagem de cada tipo: apagar a própria prova, plantar prova falsa em alguém ou silenciar alguém. |
+| Detetive | 1 | Único com lupa (1 por rodada). Examina um suspeito e decide se publica a prova no quadro. |
+| Médico | 1 | Protege uma pessoa por rodada contra a sabotagem. Se o culpado tentar sabotá-la, a tentativa falha e deixa um indício. |
+| Inocente comum | o restante | Recebe uma pista de testemunha: o álibi de outro inocente. Pode contá-la ou guardá-la. |
 
-🚀 Como executar
+## Pontuação
 
-O projeto é uma aplicação web estática e não necessita de instalação de dependências ou configuração de servidor backend.
+- **Culpado escapa:** o culpado ganha 2 pontos.
+- **Culpado é pego** (precisa ter *sozinho* o maior número de votos): cada inocente ganha 1 ponto, mais 1 se a prova decisiva estiver publicada no quadro.
+- **Bônus do detetive:** +1 se o culpado for pego com a prova publicada.
+- Em caso de empate na votação, o culpado escapa.
+- O placar geral fica salvo no navegador (por nome do jogador) e pode ser zerado na tela inicial.
 
-Opção 1 — Acessar online
+## Recursos
 
-Acesse diretamente pelo navegador:
+- 6 histórias, cada uma com 8 personagens (cada partida sorteia os personagens em jogo).
+- Culpado, detetive e médico sorteados a cada partida.
+- Cartas secretas que nunca ficam visíveis para o próximo jogador.
+- Temporizadores com pausa, sons sintetizados (com botão de mudo) e vibração.
+- Botão **Repetir esta história**, que mantém os nomes e sorteia novos papéis.
+- Visual noir, pensado para celular, com animações que respeitam `prefers-reduced-motion`.
 
-Jogar Álibi
+## Tecnologias
 
-Opção 2 — Executar localmente
-Clone o repositório:
-bash
-git clone https://github.com/PauloAndreBO/Alibi.git
+HTML, CSS e JavaScript puros, em um único arquivo. Sem frameworks, sem bibliotecas e sem build. Funciona offline depois de aberto. As fontes (Limelight e Special Elite) vêm do Google Fonts e precisam de internet no primeiro acesso; sem elas, o jogo usa fontes padrão.
 
-Entre na pasta:
-bash
-cd Alibi
+## Como executar
 
-Abra o arquivo index.html em qualquer navegador moderno.
+- **Online:** abra o link do GitHub Pages acima.
+- **Local:** abra o `index.html` no navegador.
 
-Pronto! O jogo estará disponível para começar uma investigação.
+## Estrutura do projeto
 
-🧩 Personalização de casos
+| Arquivo | Função |
+| --- | --- |
+| `index.html` | O jogo completo (visual, lógica e histórias embutidas). |
+| `casos.json` | Fonte editável das histórias. |
+| `readme.md` | Esta documentação. |
 
-Uma das características do projeto é a possibilidade de criar novos mistérios.
+## Criando ou editando histórias
 
-Todo o conteúdo de um caso fica concentrado no objeto CASO, dentro do arquivo index.html.
+O texto das histórias fica em `casos.json`. Cada história tem `titulo`, `pergunta`, `introducao`, `fatos` e **8 personagens**. Cada personagem precisa de todos estes campos, porque qualquer um pode ser o culpado:
 
-É possível personalizar:
+| Campo | Para que serve |
+| --- | --- |
+| `papel` | Profissão do personagem. |
+| `segredo` | Algo constrangedor que o faz parecer suspeito (quando inocente). |
+| `objetivo` | O que ele quer esconder (quando inocente). |
+| `motivo` | Por que cometeu o crime (quando culpado). |
+| `mentira` | A versão falsa que o culpado deve contar. |
+| `suspeita` | Pista pública que levanta suspeita sobre ele. |
+| `alibi` | Prova que o inocenta. |
+| `furo` | Prova que contradiz a mentira e incrimina o culpado. |
 
-Título: nome do mistério.
-Introdução: contexto inicial da investigação.
-Personagens: papéis, segredos, objetivos e definição do culpado.
-Rodadas: pistas apresentadas durante a partida.
-Solução: explicação final do mistério.
+Nos textos, `{n}` vira "Nome do jogador (Papel)". Como o jogo usa uma cópia das histórias dentro do `index.html` para funcionar offline, **depois de editar o `casos.json` é preciso copiar o conteúdo novo para dentro do `index.html`**.
 
-Para criar um novo caso, basta modificar essas informações mantendo a estrutura esperada pelo jogo.
+## Ideias para o futuro
 
-Regras da estrutura atual:
-
-Exatamente 4 personagens.
-Exatamente 3 rodadas de investigação.
-Apenas 1 personagem com culpado: true.
-📂 Estrutura do projeto
-text
-Alibi/
-└── index.html    # Aplicação completa
-
-
-A estrutura simples mantém o projeto leve, portátil e fácil de modificar.
-
-🎯 Objetivo do projeto
-
-Criar uma experiência de entretenimento social que incentive a interação entre amigos, o raciocínio lógico, a interpretação de personagens e a investigação coletiva.
-
-Mais do que descobrir quem é o culpado, a diversão está em construir histórias, desconfiar dos outros e tentar sustentar o próprio álibi.
-
-Desconfie de todos. Inclusive de quem parece inocente. 🕵️
-
-Desenvolvido por PauloAndreBO.
+- Cena do crime com locais para vasculhar.
+- Álibi cruzado entre dois jogadores.
+- Mais histórias.
+- Versão online, com cada jogador no próprio celular (exigiria um servidor, como Node.js e Socket.IO, fora do GitHub Pages).
