@@ -90,6 +90,24 @@
      "alibi": "Três convidados lembram de {n} dando as cartas à luz de vela durante o apagão.",
      "furo": "Os convidados da mesa dizem que a cadeira de {n} ficou vazia no apagão."
     }
+   ],
+   "locais": [
+    {
+     "nome": "Cozinha",
+     "achado": "Migalhas de pudim na pia e uma colher abandonada."
+    },
+    {
+     "nome": "Sala de estar",
+     "achado": "Uma almofada fora do lugar, com um pouco de calda."
+    },
+    {
+     "nome": "Corredor",
+     "achado": "Pegadas de meia pegajosas perto do disjuntor."
+    },
+    {
+     "nome": "Varanda",
+     "achado": "Um pote vazio escondido atrás do vaso de planta."
+    }
    ]
   },
   {
@@ -181,6 +199,24 @@
      "alibi": "A câmera do portão mostra {n} parado(a) ali das 20h00 às 20h15.",
      "furo": "A câmera do portão mostra o posto de {n} vazio das 20h00 às 20h15."
     }
+   ],
+   "locais": [
+    {
+     "nome": "Diante do retrato",
+     "achado": "Tinta preta ainda fresca na moldura."
+    },
+    {
+     "nome": "Mesa de tintas",
+     "achado": "Um pincel fino foi usado e devolvido ao lugar errado."
+    },
+    {
+     "nome": "Portão de entrada",
+     "achado": "Alguém passou apressado(a), deixando cair um recibo."
+    },
+    {
+     "nome": "Banco da praça",
+     "achado": "Um lenço sujo de tinta foi esquecido ali."
+    }
    ]
   },
   {
@@ -271,6 +307,24 @@
      "suspeita": "{n} foi vista perto do altar segurando um pendrive.",
      "alibi": "O vídeo das madrinhas mostra {n} se maquiando das 17h55 às 18h12.",
      "furo": "As madrinhas dizem que {n} não apareceu para a maquiagem."
+    }
+   ],
+   "locais": [
+    {
+     "nome": "Jardim",
+     "achado": "Pisadas fundas na grama perto do lago."
+    },
+    {
+     "nome": "Salão de festas",
+     "achado": "Um cabo foi desconectado da caixa de som."
+    },
+    {
+     "nome": "Sacristia",
+     "achado": "A porta estava entreaberta e havia um som tocando baixinho."
+    },
+    {
+     "nome": "Lago dos sapos",
+     "achado": "Um aparelho de som escondido entre as plantas."
     }
    ]
   },
@@ -364,6 +418,24 @@
      "alibi": "O cliente registrou a visita de {n} das 14h45 às 15h40, do outro lado da cidade.",
      "furo": "O crachá de {n} registra presença no prédio às 15h05, sem nenhuma visita marcada."
     }
+   ],
+   "locais": [
+    {
+     "nome": "Copa",
+     "achado": "A gaveta de dinheiro foi aberta e fechada com cuidado."
+    },
+    {
+     "nome": "Sala de reuniões",
+     "achado": "Um envelope vazio foi esquecido embaixo da mesa."
+    },
+    {
+     "nome": "Recepção",
+     "achado": "O livro de visitas tem uma página arrancada."
+    },
+    {
+     "nome": "Impressora",
+     "achado": "Uma folha com números riscados ficou na bandeja."
+    }
    ]
   },
   {
@@ -456,6 +528,24 @@
      "alibi": "A escotilha do módulo 3 mostra {n} lá dentro das 04h00 às 04h20.",
      "furo": "A escotilha do módulo 3 não abriu para {n} em toda a noite."
     }
+   ],
+   "locais": [
+    {
+     "nome": "Cozinha da estação",
+     "achado": "Um forno ainda morno e cheiro de queijo no ar."
+    },
+    {
+     "nome": "Módulo 3",
+     "achado": "Luvas deixadas sobre a bancada, sujas de molho."
+    },
+    {
+     "nome": "Cabine de rádio",
+     "achado": "O registro de áudio tem um corte estranho."
+    },
+    {
+     "nome": "Corredor da escotilha",
+     "achado": "Migalhas flutuando perto da escotilha."
+    }
    ]
   },
   {
@@ -547,6 +637,24 @@
      "suspeita": "{n} tem um prendedor de roupa no bolso.",
      "alibi": "O dono da barraca anotou as jogadas de {n} das 22h00 às 22h15.",
      "furo": "O dono da barraca diz que {n} não jogou nenhuma argola."
+    }
+   ],
+   "locais": [
+    {
+     "nome": "Pista de dança",
+     "achado": "Um chifre de unicórnio caído entre os confetes."
+    },
+    {
+     "nome": "Painel de fotos",
+     "achado": "Uma foto foi arrancada às pressas."
+    },
+    {
+     "nome": "Varal de fantasias",
+     "achado": "A fantasia de unicórnio sumiu do cabide."
+    },
+    {
+     "nome": "Barraca de argolas",
+     "achado": "Uma argola foi lançada longe, quebrando a fila."
     }
    ]
   }
