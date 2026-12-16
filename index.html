@@ -308,9 +308,23 @@ function discutir(r) {
   const elenco = P.map(p => `${esc(p.nome)}: ${B.personagens[p.s].papel}`).join("<br>");
   const pistas = [...B.fatos, ...(r >= 1 ? P.map(p => tx(B.personagens[p.s].suspeita, p.s)) : [])].map(t => `<div class="pista">${t}</div>`).join("");
   const qd = quadro.length ? quadro.map(e => `<div class="pista"><span class="tag">${ICO[e.tipo]}</span><span class="tag">Rodada ${e.r + 1}${e.por >= 0 ? ", por " + esc(P[e.por].nome) : ""}</span><br>${e.txt}</div>`).join("") : `<p>Nenhuma prova publicada ainda.</p>`;
-  mostrar(`<div class="timer" id="timer"></div><div class="pista"><b>Interrogatório:</b> ${esc(P[(r + desl) % N].nome)}, ${PERG[(r * 2 + desl) % PERG.length]} Responda em voz alta.</div><h2>Quadro de provas</h2>${qd}<h2>Pistas públicas</h2>${pistas}<p class="sub">${elenco}</p><button id="ir">${r < 2 ? "Próxima rodada" : "Ir para a votação"}</button>`, 2 + r);
+  mostrar(`<div class="timer" id="timer"></div><div class="pista"><b>Interrogatório:</b> ${esc(P[(r + desl) % N].nome)}, ${PERG[(r * 2 + desl) % PERG.length]} Responda em voz alta.</div><h2>Quadro de provas</h2>${qd}<h2>Pistas públicas</h2>${pistas}<p class="sub">${elenco}</p><button id="ir">${r < 2 ? "Próxima rodada" : "Ir para a defesa final"}</button>`, 2 + r);
   iniciarTimer(90);
-  clique("ir", () => r < 2 ? vez(0, r + 1) : passar(0, 5, votar));
+  clique("ir", () => r < 2 ? vez(0, r + 1) : defesas());
+}
+
+// ---- Defesa final ----
+function defesas() {
+  mostrar(`<div class="centro"><h2>Defesa final</h2><p>Antes de votar, cada pessoa tem 15 segundos para se defender em voz alta e dizer em quem desconfia.</p><button id="ir">Começar as defesas</button><button class="sec" id="pula">Pular para a votação</button></div>`, 5);
+  clique("ir", () => defesa(0));
+  clique("pula", () => passar(0, 5, votar));
+}
+
+function defesa(i) {
+  const t0 = Date.now();
+  mostrar(`<div class="timer" id="timer"></div><h2>Defesa de ${esc(P[i].nome)}</h2><p>Você tem 15 segundos. Fale agora!</p><button id="ir">${i < N - 1 ? "Próxima defesa" : "Ir para a votação"}</button>`, 5);
+  iniciarTimer(15);
+  clique("ir", () => { if (Date.now() - t0 < 400) return; i < N - 1 ? defesa(i + 1) : passar(0, 5, votar); });
 }
 
 // ---- Votação ----
