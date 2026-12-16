@@ -62,7 +62,7 @@ const tela = document.getElementById("tela");
 const FASES = ["Jogadores", "Cartas secretas", "Rodada 1", "Rodada 2", "Rodada 3", "Votação", "Revelação"];
 const PERG = ["o que você viu que ninguém mais percebeu?", "em uma frase, onde você estava?", "quem parece menos suspeito(a), e por quê?", "que detalhe só quem estava lá saberia?", "em quem você não confia agora?"];
 const ICO = { alibi: "✅ Álibi", furo: "⚠️ Furo na história", vazia: "❓ Prova sumida", indicio: "🔎 Indício", cena: "🔦 Cena do crime" };
-let B, c, P = [], lupas = [], papeis = [], N = 5, prot = -1, ultProt = -1, silenciado = [], medAviso = [], testemunho = [], cena = [], sab = {}, est = [], quadro = [], log = [], votos = [], desl = 0;
+let B, c, P = [], lupas = [], papeis = [], N = 5, prot = -1, ultProt = -1, silenciado = [], medAviso = [], testemunho = [], cena = [], NC = 1, cs = [], sab = [], est = [], quadro = [], log = [], votos = [], desl = 0;
 let emJogo = false, nomesSalvos = [], tm = null, mudo = false, ac;
 
 const esc = t => t.replace(/[&<>"']/g, x => `&#${x.charCodeAt(0)};`);
@@ -137,7 +137,7 @@ const clique = (id, fn) => { document.getElementById(id).onclick = fn; };
 function prova(s) {
   const e = est[s];
   if (e.ap) return { tipo: "vazia", txt: "A prova desapareceu. Não dá para concluir nada." };
-  return (s === c || e.pl) ? { tipo: "furo", txt: tx(B.personagens[s].furo, s) } : { tipo: "alibi", txt: tx(B.personagens[s].alibi, s) };
+  return (cs.includes(s) || e.pl) ? { tipo: "furo", txt: tx(B.personagens[s].furo, s) } : { tipo: "alibi", txt: tx(B.personagens[s].alibi, s) };
 }
 
 function inicio() {
@@ -157,7 +157,7 @@ function nomes() { desenharNomes(Math.max(5, Math.min(8, nomesSalvos.length || 5
 
 function desenharNomes(n, atuais) {
   const campos = Array.from({ length: n }, (_, i) => `<input maxlength="12" aria-label="Nome do jogador ${i + 1}" placeholder="Jogador ${i + 1}" value="${esc(atuais[i] || "")}">`).join("");
-  mostrar(`<h2>Quem vai investigar?</h2><p>De 5 a 8 jogadores. Até 12 caracteres por nome.</p>${campos}<p class="sub">${n} jogadores</p><button class="sec" id="mais">Mais um jogador</button><button class="sec" id="menos">Menos um jogador</button><p class="erro" id="erro" role="alert"></p><button id="ir">Distribuir cartas</button>`, 0);
+  mostrar(`<h2>Quem vai investigar?</h2><p>De 5 a 8 jogadores. Até 12 caracteres por nome.</p>${campos}<p class="sub">${n} jogadores: ${n >= 8 ? 3 : n >= 6 ? 2 : 1} culpado(s)</p><button class="sec" id="mais">Mais um jogador</button><button class="sec" id="menos">Menos um jogador</button><p class="erro" id="erro" role="alert"></p><button id="ir">Distribuir cartas</button>`, 0);
   const ler = () => [...tela.querySelectorAll("input")].map(i => i.value.trim());
   clique("mais", () => { if (n < 8) desenharNomes(n + 1, ler()); });
   clique("menos", () => { if (n > 5) desenharNomes(n - 1, ler()); });
@@ -166,21 +166,22 @@ function desenharNomes(n, atuais) {
     if (lista.some(x => !x) || new Set(lista.map(x => x.toLowerCase())).size < n) { document.getElementById("erro").textContent = "Preencha todos os nomes, sem repetir."; return; }
     nomesSalvos = lista; N = n;
     const ord = embaralhar(B.personagens.map((_, i) => i)).slice(0, N);
-    const cj = sorteio(N), resto = embaralhar([...Array(N).keys()].filter(k => k !== cj));
-    papeis = Array(N).fill("comum"); papeis[cj] = "culpado"; papeis[resto[0]] = "detetive"; papeis[resto[1]] = "medico";
-    c = ord[cj];
+    NC = N >= 8 ? 3 : N >= 6 ? 2 : 1;
+    const emb = embaralhar([...Array(N).keys()]), cjs = emb.slice(0, NC);
+    papeis = Array(N).fill("comum"); cjs.forEach(k => { papeis[k] = "culpado"; }); papeis[emb[NC]] = "detetive"; papeis[emb[NC + 1]] = "medico";
+    cs = cjs.map(k => ord[k]);
     P = lista.map((nome, k) => ({ nome, s: ord[k] }));
-    const tam = Math.max(3, N - 2), todos = P.map((_, m) => m).filter(m => m !== cj);
-    cena = B.locais.map(l => ({ nome: l.nome, achado: l.achado, por: -1, grupo: [cj, ...embaralhar(todos).slice(0, tam - 1)].sort((a, b) => a - b) }));
+    const tam = Math.max(3, N - 2), base = cjs[sorteio(NC)], todos = P.map((_, m) => m).filter(m => m !== base);
+    cena = B.locais.map(l => ({ nome: l.nome, achado: l.achado, por: -1, grupo: [base, ...embaralhar(todos).slice(0, tam - 1)].sort((a, b) => a - b) }));
     testemunho = papeis.map((p, i) => {
       if (p !== "comum") return "";
-      const cand = P.map((_, m) => m).filter(m => m !== i && m !== cj), m = cand[sorteio(cand.length)];
+      const cand = P.map((_, m) => m).filter(m => m !== i && papeis[m] !== "culpado"), m = cand[sorteio(cand.length)];
       return `<p><b>Testemunha:</b> ${tx(B.personagens[P[m].s].alibi, P[m].s)} Ou seja, <b>${esc(P[m].nome)}</b> é inocente.</p>`;
     });
-    lupas = Array(N).fill(0); sab = { ap: true, pl: true, si: true }; prot = -1; ultProt = -1; silenciado = Array(N).fill(false); medAviso = [];
+    lupas = Array(N).fill(0); sab = P.map(() => ({ ap: true, pl: true, si: true })); prot = -1; ultProt = -1; silenciado = Array(N).fill(false); medAviso = [];
     est = B.personagens.map(() => ({ ap: false, pl: false }));
     quadro = []; log = []; votos = []; desl = sorteio(N); emJogo = true;
-    mostrar(`<h2>${B.titulo}</h2><p>${B.introducao}</p><div class="pista"><b>Como funciona:</b> há 1 culpado, 1 detetive, 1 médico e inocentes. Só o detetive tem a lupa (1 por rodada) e examina um suspeito em segredo. Ele pode publicar a prova no quadro, que todos veem, ou guardá-la. O médico protege uma pessoa por rodada contra a sabotagem. O culpado pode apagar provas, plantar provas falsas e silenciar alguém. Os inocentes comuns recebem uma pista de testemunha e podem vasculhar a cena do crime. Cada um descobre o seu papel na carta secreta. Depois, discutam e votem.</div><button id="ir">Ver cartas</button>`, 1);
+    mostrar(`<h2>${B.titulo}</h2><p>${B.introducao}</p><div class="pista"><b>Como funciona:</b> há ${NC > 1 ? NC + " culpados (eles se conhecem)" : "1 culpado"}, 1 detetive, 1 médico e inocentes. Só o detetive tem a lupa (1 por rodada) e examina um suspeito em segredo. Ele pode publicar a prova no quadro, que todos veem, ou guardá-la. O médico protege uma pessoa por rodada contra a sabotagem. O culpado pode apagar provas, plantar provas falsas e silenciar alguém. Os inocentes comuns recebem uma pista de testemunha e podem vasculhar a cena do crime. Cada um descobre o seu papel na carta secreta. Depois, discutam e votem.</div><button id="ir">Ver cartas</button>`, 1);
     clique("ir", () => passar(0, 1, carta));
   });
 }
@@ -193,14 +194,14 @@ function passar(i, fase, depois) {
 
 const QUEM = { culpado: "Você é culpado(a).", detetive: "Você é inocente e é o DETETIVE.", medico: "Você é inocente e é o MÉDICO.", comum: "Você é inocente." };
 const DICA = {
-  culpado: "<p><b>Sabotagem (1 uso de cada):</b> apagar a sua própria prova, plantar uma prova falsa em alguém ou silenciar alguém (a pessoa perde a próxima vez de agir). Se o alvo estiver protegido pelo médico, a sabotagem falha e deixa um indício. Só o detetive tem lupa: você pode fingir que é ele.</p>",
+  culpado: "<p><b>Sabotagem (1 uso de cada):</b> apagar a sua própria prova, plantar uma prova falsa em um inocente ou silenciar um inocente (a pessoa perde a próxima vez de agir). Se o alvo estiver protegido pelo médico, a sabotagem falha e deixa um indício. Só o detetive tem lupa: você pode fingir que é ele.</p>",
   detetive: "<p><b>Detetive:</b> você tem 1 lupa por rodada para examinar um suspeito. Só você investiga. Use bem e decida se publica a prova.</p>",
   medico: "<p><b>Médico:</b> na sua vez, você protege uma pessoa (pode ser você) até a sua próxima vez. Se o culpado tentar sabotar essa pessoa, a sabotagem falha e você é avisado(a). Não pode proteger a mesma pessoa duas vezes seguidas.</p>",
   comum: "<p>Você não tem lupa, mas pode vasculhar um local da cena do crime por rodada (cada local só uma vez) e viu algo (veja abaixo). Pode contar ou guardar, mas cuidado: o culpado pode fingir que também tem uma testemunha.</p>"
 };
 
 function carta(i) {
-  const s = P[i].s, ps = B.personagens[s], eh = s === c, pa = papeis[i];
+  const s = P[i].s, ps = B.personagens[s], pa = papeis[i], eh = pa === "culpado", cum = eh && NC > 1 ? `<p><b>Seus cúmplices:</b> ${P.filter((_, m) => papeis[m] === "culpado" && m !== i).map(p => esc(p.nome)).join(", ")}. Vocês se conhecem e sabotam separadamente.</p>` : "";
   mostrar(`<div class="timer" id="timer"><span>Você terá 30 s para ler.</span></div><button class="carta" id="carta" aria-label="Virar carta"><div class="miolo"><div class="face frente"><p class="titulo">Confidencial</p><p>Toque para virar</p></div><div class="face verso" id="verso"></div></div></button><button id="ir" hidden>Esconder e continuar</button>`, 1);
   const el = document.getElementById("carta"), verso = document.getElementById("verso"), ir = document.getElementById("ir"), box = document.getElementById("timer");
   const limpar = () => setTimeout(() => { if (!el.classList.contains("virada")) verso.innerHTML = ""; }, 700);
@@ -208,7 +209,7 @@ function carta(i) {
   el.onclick = () => {
     if (el.classList.toggle("virada")) {
       navigator.vibrate?.(40); som.virar();
-      verso.innerHTML = `<h3>${ps.papel}</h3><p><b>${QUEM[pa]}</b></p><p>${eh ? ps.motivo : ps.segredo}</p><p>${eh ? "Minta: " + ps.mentira : ps.objetivo}</p>${DICA[pa]}${testemunho[i] || ""}`;
+      verso.innerHTML = `<h3>${ps.papel}</h3><p><b>${QUEM[pa]}</b></p><p>${eh ? ps.motivo : ps.segredo}</p><p>${eh ? "Minta: " + ps.mentira : ps.objetivo}</p>${DICA[pa]}${cum}${testemunho[i] || ""}`;
       ir.hidden = false;
       iniciarTimer(30, fechar);
     } else { limparTimer(); box.innerHTML = `<span>Carta escondida.</span>`; limpar(); }
@@ -230,7 +231,7 @@ function feito(msg, prox, r) {
 }
 
 function agir(k, r, n) {
-  const eh = P[k].s === c, pa = papeis[k], prox = () => vez(n + 1, r);
+  const pa = papeis[k], eh = pa === "culpado", sb = sab[k], prox = () => vez(n + 1, r);
   const outros = P.map((_, m) => m).filter(m => m !== k);
   const b = (cls, attr, t) => `<button class="${cls}" ${attr}>${t}</button>`;
   if (silenciado[k]) {
@@ -244,12 +245,12 @@ function agir(k, r, n) {
   if (pa === "medico") h += `<p class="sub">Proteger alguém da sabotagem até a sua próxima vez:</p>` + P.map((_, m) => m).filter(m => m !== ultProt).map(m => b("sec", `data-d="${m}"`, `${esc(P[m].nome)}${m === k ? " (você)" : ""}`)).join("");
   const livres = pa === "comum" ? cena.map((l, x) => ({ l, x })).filter(o => o.l.por < 0) : [];
   if (livres.length) h += `<p class="sub">Vasculhar a cena do crime (só você vê o resultado):</p>` + livres.map(o => b("sec", `data-c="${o.x}"`, esc(o.l.nome))).join("");
-  const sabOk = eh && (sab.ap || sab.pl || sab.si);
+  const sabOk = eh && (sb.ap || sb.pl || sb.si);
   if (sabOk) {
     h += `<p class="sub">Sabotagem (só você vê esta parte):</p>`;
-    if (sab.ap) h += b("sec", 'id="ap"', "Apagar minha prova");
-    if (sab.pl) h += b("sec", 'id="pl"', "Plantar prova falsa em alguém");
-    if (sab.si) h += b("sec", 'id="si"', "Silenciar alguém");
+    if (sb.ap) h += b("sec", 'id="ap"', "Apagar minha prova");
+    if (sb.pl) h += b("sec", 'id="pl"', "Plantar prova falsa em um inocente");
+    if (sb.si) h += b("sec", 'id="si"', "Silenciar um inocente");
   }
   const tem = lupas[k] > 0 || pa === "medico" || sabOk || livres.length > 0;
   if (!tem) h += `<p class="sub">Você não tem nenhuma ação nesta rodada.</p>`;
@@ -273,20 +274,20 @@ function vasculhar(k, x, r, prox) {
   const l = cena[x]; l.por = k;
   const nomes = l.grupo.map(m => esc(P[m].nome)).join(", "), txt = `<b>${esc(l.nome)}:</b> ${l.achado} Isso aponta para um destes: ${nomes}.`;
   log.push(`Rodada ${r + 1}: ${esc(P[k].nome)} vasculhou ${esc(l.nome)}.`);
-  mostrar(`<h2>${esc(l.nome)}</h2><span class="tag">${ICO.cena}</span><div class="pista">${txt}</div><p>O culpado está entre esses nomes. Só você viu isso. Publicada no quadro, a pista aparece com o seu nome e todos confiam nela.</p><button id="pub">Publicar no quadro</button><button class="sec" id="seg">Guardar em segredo</button>`, 2 + r);
+  mostrar(`<h2>${esc(l.nome)}</h2><span class="tag">${ICO.cena}</span><div class="pista">${txt}</div><p>${NC > 1 ? "Pelo menos um culpado está entre esses nomes." : "O culpado está entre esses nomes."} Só você viu isso. Publicada no quadro, a pista aparece com o seu nome e todos confiam nela.</p><button id="pub">Publicar no quadro</button><button class="sec" id="seg">Guardar em segredo</button>`, 2 + r);
   clique("pub", () => { quadro.push({ por: k, m: -1, r, tipo: "cena", txt }); log[log.length - 1] += " Publicou."; prox(); });
   clique("seg", prox);
 }
 
 function alvos(k, tipo, r, n, prox) {
-  const quem = P.map((_, m) => m).filter(m => m !== k);
+  const quem = P.map((_, m) => m).filter(m => papeis[m] !== "culpado");
   mostrar(`<h2>${tipo === "pl" ? "Plantar prova falsa em quem?" : "Silenciar quem?"}</h2>` + quem.map(m => `<button class="sec" data-t="${m}">${esc(P[m].nome)} (${B.personagens[P[m].s].papel})</button>`).join("") + `<button id="volta">Voltar</button>`, 2 + r);
   tela.querySelectorAll("[data-t]").forEach(x => x.onclick = () => sabotar(k, Number(x.dataset.t), tipo, r, prox));
   clique("volta", () => agir(k, r, n));
 }
 
 function sabotar(k, m, tipo, r, prox) {
-  sab[tipo] = false;
+  sab[k][tipo] = false;
   const verbo = { ap: "apagar a prova de", pl: "plantar uma prova falsa em", si: "silenciar" }[tipo];
   if (prot === m) {
     log.push(`Rodada ${r + 1}: ${esc(P[k].nome)} (o culpado) tentou ${verbo} ${esc(P[m].nome)}, mas a pessoa estava protegida.`);
@@ -295,7 +296,7 @@ function sabotar(k, m, tipo, r, prox) {
     return feito("A sabotagem falhou: essa pessoa estava protegida. O uso foi gasto e ficou um indício no quadro.", prox, r);
   }
   if (tipo === "ap") {
-    est[c].ap = true;
+    est[P[k].s].ap = true;
     log.push(`Rodada ${r + 1}: ${esc(P[k].nome)} (o culpado) apagou a própria prova.`);
     feito("Sua prova foi apagada. Quem examinar você não vai concluir nada.", prox, r);
   } else if (tipo === "pl") {
@@ -342,21 +343,26 @@ function defesa(i) {
 }
 
 // ---- Votação ----
-function votar(i) {
-  const op = P.map((j, k) => k === i ? "" : `<button class="sec" data-v="${k}">${esc(j.nome)} (${B.personagens[j.s].papel})</button>`).join("");
-  mostrar(`<h2>${esc(P[i].nome)}, ${B.pergunta}</h2>${op}`, 5);
-  tela.querySelectorAll("[data-v]").forEach(b => b.onclick = () => confirmar(i, Number(b.dataset.v)));
+function votar(i, sel = []) {
+  const op = P.map((j, k) => k === i ? "" : `<button class="${sel.includes(k) ? "" : "sec"}" data-v="${k}">${sel.includes(k) ? "✔ " : ""}${esc(j.nome)} (${B.personagens[j.s].papel})</button>`).join("");
+  mostrar(`<h2>${esc(P[i].nome)}, ${B.pergunta}</h2>${NC > 1 ? `<p>Escolha ${NC} pessoas (${sel.length}/${NC}).</p>` : ""}${op}${NC > 1 ? `<button id="ok" ${sel.length === NC ? "" : "disabled"}>Continuar</button>` : ""}`, 5);
+  tela.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
+    const k = Number(b.dataset.v);
+    if (NC === 1) return confirmar(i, [k]);
+    votar(i, sel.includes(k) ? sel.filter(x => x !== k) : sel.length < NC ? [...sel, k] : sel);
+  });
+  if (NC > 1) clique("ok", () => { if (sel.length === NC) confirmar(i, sel); });
 }
 
-function confirmar(i, k) {
-  const t0 = Date.now();
-  mostrar(`<div class="centro"><h2>Confirmar voto em ${esc(P[k].nome)}?</h2><p>Depois de confirmar, não dá para mudar.</p><button id="sim">Confirmar voto</button><button class="sec" id="nao">Voltar</button></div>`, 5);
+function confirmar(i, ks) {
+  const t0 = Date.now(), nm = ks.map(k => esc(P[k].nome)).join(", ");
+  mostrar(`<div class="centro"><h2>Confirmar voto em ${nm}?</h2><p>Depois de confirmar, não dá para mudar.</p><button id="sim">Confirmar voto</button><button class="sec" id="nao">Voltar</button></div>`, 5);
   clique("nao", () => votar(i));
   clique("sim", () => {
     if (Date.now() - t0 < 400) return;
-    votos[i] = k;
+    votos[i] = ks;
     if (i < N - 1) return passar(i + 1, 5, votar);
-    mostrar(`<div class="centro"><h2>Votos lacrados</h2><p>Coloquem o celular no centro da mesa.</p><button id="ir">Revelar culpado</button></div>`, 5);
+    mostrar(`<div class="centro"><h2>Votos lacrados</h2><p>Coloquem o celular no centro da mesa.</p><button id="ir">Revelar ${NC > 1 ? "culpados" : "culpado"}</button></div>`, 5);
     clique("ir", revelar);
   });
 }
@@ -364,28 +370,39 @@ function confirmar(i, k) {
 // ---- Revelação em 3 etapas ----
 function revelar() {
   emJogo = false;
-  const total = P.map((_, k) => votos.filter(v => v === k).length);
-  const cp = P.findIndex(p => p.s === c);
-  const pego = total.every((t, k) => k === cp || t < total[cp]);
-  const prov = quadro.find(e => e.m === cp && e.tipo === "furo");
-  const pts = P.map((_, k) => k === cp ? (pego ? 0 : 2) : (pego ? 1 + (prov ? 1 : 0) + (prov && papeis[k] === "detetive" ? 1 : 0) : 0));
+  const total = P.map((_, k) => votos.flat().filter(v => v === k).length);
+  const lim = [...total].sort((a, b) => b - a)[NC];
+  const cps = P.map((_, k) => k).filter(k => papeis[k] === "culpado");
+  const pegos = cps.filter(k => total[k] > lim);
+  const prov = k => quadro.find(e => e.m === k && e.tipo === "furo");
+  const pts = P.map(() => 0);
+  cps.forEach(k => {
+    if (!pegos.includes(k)) { pts[k] += 2; return; }
+    const pv = prov(k);
+    P.forEach((_, j) => { if (papeis[j] !== "culpado") pts[j] += 1 + (pv ? 1 : 0) + (pv && papeis[j] === "detetive" ? 1 : 0); });
+  });
   P.forEach((p, k) => { if (pts[k]) pontuar(p.nome, pts[k]); });
+  const nomeC = k => esc(P[k].nome);
 
   const e1 = () => {
     navigator.vibrate?.([80, 60, 160]); setTimeout(som.carimbo, 1800);
-    mostrar(`<div class="centro"><h2>A pessoa culpada é...</h2><p class="carimbo">${esc(P[cp].nome)}</p><p>${B.personagens[c].papel}</p><div class="tarde"><button id="ir">Continuar</button></div></div>`, 6);
+    mostrar(`<div class="centro"><h2>${NC > 1 ? "As pessoas culpadas são..." : "A pessoa culpada é..."}</h2>${cps.map(k => `<p class="carimbo">${nomeC(k)}</p><p>${B.personagens[P[k].s].papel}</p>`).join("")}<div class="tarde"><button id="ir">Continuar</button></div></div>`, 6);
     clique("ir", e2);
   };
   const e2 = () => {
-    mostrar(`<h2>A prova decisiva</h2><div class="pista">${tx(B.personagens[c].furo, c)}</div><p>${prov ? `Estava no quadro, publicada por <b>${esc(P[prov.por].nome)}</b>.` : "Ninguém publicou essa prova: o caso ficou sem comprovação."}</p><p class="sub">Detetive: <b>${esc(P[papeis.indexOf("detetive")].nome)}</b>. Médico: <b>${esc(P[papeis.indexOf("medico")].nome)}</b>.</p><h2>Relatório da investigação</h2>${log.length ? log.map(l => `<p class="sub">${l}</p>`).join("") : "<p>Ninguém investigou.</p>"}<button id="ir">Continuar</button>`, 6);
+    const provas = cps.map(k => `<div class="pista">${tx(B.personagens[P[k].s].furo, P[k].s)}</div><p>${prov(k) ? `Estava no quadro, publicada por <b>${esc(P[prov(k).por].nome)}</b>.` : "Ninguém publicou essa prova: o caso ficou sem comprovação."}</p>`).join("");
+    mostrar(`<h2>${NC > 1 ? "As provas decisivas" : "A prova decisiva"}</h2>${provas}<p class="sub">Detetive: <b>${nomeC(papeis.indexOf("detetive"))}</b>. Médico: <b>${nomeC(papeis.indexOf("medico"))}</b>.</p><h2>Relatório da investigação</h2>${log.length ? log.map(l => `<p class="sub">${l}</p>`).join("") : "<p>Ninguém investigou.</p>"}<button id="ir">Continuar</button>`, 6);
     clique("ir", e3);
   };
   const e3 = () => {
-    pego ? som.vitoria() : som.derrota();
+    pegos.length ? som.vitoria() : som.derrota();
     const votosHtml = P.map((j, k) => `<li><span>${esc(j.nome)}</span><b>${total[k]} voto(s)</b></li>`).join("");
     const ptsHtml = P.map((j, k) => `<li><span>${esc(j.nome)}</span><b>+${pts[k]}</b></li>`).join("");
-    const msg = pego ? (prov ? "Caso comprovado! Cada inocente ganha 2 pontos e o detetive ganha 1 de bônus pela prova." : "O culpado foi pego, mas sem prova no quadro: cada inocente ganha 1 ponto.") : `${esc(P[cp].nome)} escapou e ganha 2 pontos.`;
-    mostrar(`<div class="centro"><h2>${pego ? "Os inocentes venceram!" : "Fuga perfeita!"}</h2><p>${msg}</p></div><h2>Votos</h2><ol class="placar">${votosHtml}</ol><h2>Pontos da partida</h2><ol class="placar">${ptsHtml}</ol><h2>Placar geral</h2>${placarHtml()}<button id="ir">Repetir esta história</button><button class="sec" id="outra">Escolher outra história</button>`, 6);
+    const titulo = pegos.length === NC ? "Os inocentes venceram!" : pegos.length ? "Vitória parcial!" : "Fuga perfeita!";
+    const msg = NC === 1
+      ? (pegos.length ? (prov(cps[0]) ? "Caso comprovado! Cada inocente ganha 2 pontos e o detetive ganha 1 de bônus pela prova." : "O culpado foi pego, mas sem prova no quadro: cada inocente ganha 1 ponto.") : `${nomeC(cps[0])} escapou e ganha 2 pontos.`)
+      : `${pegos.length} de ${NC} culpados foram pegos. Cada inocente ganha 1 ponto por culpado pego (e mais 1 se a prova dele estava no quadro, com +1 extra para o detetive). Cada culpado que escapou ganha 2 pontos.`;
+    mostrar(`<div class="centro"><h2>${titulo}</h2><p>${msg}</p></div><h2>Votos</h2><ol class="placar">${votosHtml}</ol><h2>Pontos da partida</h2><ol class="placar">${ptsHtml}</ol><h2>Placar geral</h2>${placarHtml()}<button id="ir">Repetir esta história</button><button class="sec" id="outra">Escolher outra história</button>`, 6);
     clique("ir", nomes); clique("outra", inicio);
   };
   e1();
