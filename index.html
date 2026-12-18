@@ -2,406 +2,190 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141a33">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Álibi</title>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 :root{--noite:#141a33;--painel:#212a4d;--papel:#e8d29a;--tinta:#2a2118;--luz:#ffd166;--carimbo:#b8323b;--texto:#eef0fa}
-*{box-sizing:border-box;margin:0}
-body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse 90% 55% at 50% 0,#3d4672,transparent),var(--noite);color:var(--texto);font:1.05rem/1.55 system-ui,sans-serif;padding:calc(16px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
-header,main{max-width:440px;margin:0 auto}
-h1,h2,.titulo{font-family:"Special Elite",Courier,monospace;font-weight:400;line-height:1.2}
-h1{font-size:4rem;text-align:center;color:var(--luz);margin-top:8vh}
-h2{font-size:1.6rem;margin:22px 0 12px}
-p{margin:0 0 14px}
-.centro{text-align:center}
-.trilho{height:8px;background:var(--painel);border-radius:8px;overflow:hidden}
-#barra{height:100%;width:0;background:var(--luz);transition:width .5s}
-#fase{font-size:.85rem;margin-top:6px;opacity:.8}
-button,input{width:100%;font:inherit;border-radius:10px;padding:14px;margin-top:10px}
-input{background:var(--painel);color:var(--texto);border:2px solid #4a568f}
-button{background:var(--luz);color:var(--tinta);border:0;font-weight:700;cursor:pointer}
-button.sec{background:var(--painel);color:var(--texto)}
-button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.erro{color:#ff9aa2;margin-top:10px}
-.carta{perspective:1000px;height:min(440px,60vh);margin:10px 0;padding:0;background:none;color:inherit;font-weight:400;text-align:left}
-.miolo{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s}
-.carta.virada .miolo{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:14px;padding:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
-.frente{background:repeating-linear-gradient(45deg,#7d2630,#7d2630 12px,#6d1f29 12px,#6d1f29 24px);color:#fff;display:grid;place-content:center;text-align:center;border:6px solid var(--papel)}
-.verso{background:var(--papel);color:var(--tinta);transform:rotateY(180deg)}
-.verso h3{font:400 1.4rem "Special Elite",Courier,monospace;margin-bottom:10px}
-.pista{background:var(--papel);color:var(--tinta);border-radius:6px;padding:16px;margin-bottom:12px;box-shadow:0 6px 16px #0006}
-.carimbo{display:inline-block;font-size:2rem;color:var(--carimbo);background:var(--papel);border:5px double var(--carimbo);padding:10px 18px;transform:rotate(-6deg);animation:bater .6s cubic-bezier(.2,1.6,.4,1) 1.8s both}
-.suspense{animation:sumir .4s 1.6s both}
-@keyframes bater{from{opacity:0;transform:scale(3) rotate(15deg)}}
-@keyframes sumir{to{opacity:.35}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
-/* prova-v1 */
-.timer{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--painel);border-radius:10px;padding:8px 12px;margin:10px 0}
-.tempo{font:1.5rem Limelight,Georgia,serif}
-button.mini{width:auto;margin:0;padding:8px 14px}
-.timer.fim{outline:2px solid var(--carimbo)}
-.placar{list-style:none;padding:0;margin:0 0 14px}
-.placar li{display:flex;justify-content:space-between;gap:8px;background:var(--painel);border-radius:8px;padding:10px 14px;margin-bottom:6px}
-.tarde{animation:surgir .01s 2.4s both}
-@keyframes surgir{from{opacity:0;visibility:hidden}}
-.mudo{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));right:10px;width:auto;margin:0;padding:6px 10px;z-index:5;background:var(--painel);color:var(--texto);box-shadow:none}
-.tag{display:inline-block;font-size:.8rem;background:var(--tinta);color:var(--papel);border-radius:4px;padding:2px 8px;margin:0 4px 6px 0}
-.sub{font-size:.9rem;opacity:.85;margin:14px 0 4px}</style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--noite);color:var(--texto);font-family:'Special Elite','Courier New',monospace;font-size:18px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+#app{max-width:480px;margin:0 auto;padding:24px 18px 40px;min-height:100vh;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:'Limelight',Georgia,serif;font-weight:400;margin:0;color:var(--luz);letter-spacing:.02em}
+h1{font-size:3.4rem;text-align:center;margin-top:8vh}
+h2{font-size:1.7rem}
+p{margin:0}
+.sub{text-align:center;opacity:.85}
+.painel{background:var(--painel);border-radius:6px;padding:16px;border:1px solid rgba(255,209,102,.25)}
+button{font:inherit;color:var(--tinta);background:var(--luz);border:0;border-radius:4px;padding:14px 16px;min-height:48px;cursor:pointer;font-weight:700}
+button.sec{background:transparent;color:var(--texto);border:1px solid rgba(238,240,250,.4);font-weight:400}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,.carta:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+input{font:inherit;width:100%;padding:12px;border-radius:4px;border:1px solid rgba(238,240,250,.3);background:var(--noite);color:var(--texto);min-height:48px}
+.linha{display:flex;gap:10px}.linha>*{flex:1}
+.lista{display:flex;flex-direction:column;gap:10px}
+.erro{color:#ff9a9f;min-height:1.4em;text-align:center}
+.prog{height:6px;background:var(--painel);border-radius:3px;overflow:hidden}
+.prog>div{height:100%;background:var(--luz);transition:width .3s}
+.passe{text-align:center;margin-top:12vh}
+.passe h2{font-size:2.2rem;margin:10px 0 24px}
+.carta{background:var(--papel);color:var(--tinta);border-radius:6px;padding:26px 20px;min-height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.carta .nome{font-family:'Limelight',Georgia,serif;font-size:2.3rem;color:var(--carimbo);animation:carimbo .35s ease-out}
+.carta .dica{opacity:.7}
+.carta .tempo{font-size:.9rem;opacity:.7}
+@keyframes carimbo{from{transform:scale(1.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.carta .nome{animation:none}.prog>div{transition:none}}
+</style>
 </head>
 <body>
-<header id="progresso" hidden><div class="trilho"><div id="barra"></div></div><p id="fase"></p></header>
-<main id="tela"></main>
+<main id="app"></main>
 <script>
-(() => {
-const CASOS = {"casos": [{"titulo": "O sumiço do pudim", "pergunta": "quem comeu o pudim?", "introducao": "Festa no apartamento 302. Às 23h00 o pudim estava inteiro. Às 23h30 só restava a forma.", "fatos": ["A luz acabou às 23h10 e voltou às 23h20.", "A geladeira apita ao abrir se houver energia. Ninguém ouviu apito.", "O prédio não ficou sem luz: alguém desligou o disjuntor do apartamento."], "personagens": [{"papel": "DJ", "segredo": "No apagão você estava na varanda, ligando para quem jurou nunca mais procurar.", "objetivo": "Evite admitir a ligação.", "motivo": "Você desligou o disjuntor e comeu o pudim: tocar dá fome.", "mentira": "diga que estava na varanda, ao telefone.", "suspeita": "Alguém ouviu {n} sussurrar: “ninguém pode saber”.", "alibi": "A vizinha viu {n} ao telefone na varanda durante todo o apagão.", "furo": "O celular de {n} ficou na sala, sem ligações, durante todo o apagão."}, {"papel": "Fotógrafo(a)", "segredo": "No apagão você fotografou, escondido, quem dormia na sala.", "objetivo": "Evite mostrar as fotos.", "motivo": "Você desligou o disjuntor e comeu o pudim depois de fotografá-lo.", "mentira": "diga que passou o apagão fotografando a sala.", "suspeita": "{n} tem uma foto do pudim tirada às 22h55.", "alibi": "A câmera de {n} tem fotos da sala em sequência, das 23h10 às 23h20.", "furo": "A câmera de {n} não tem nenhuma foto entre 23h05 e 23h25."}, {"papel": "Guru do Yoga", "segredo": "Você disse que ia meditar, mas dormiu no sofá.", "objetivo": "Jure que estava meditando.", "motivo": "Você abandonou a dieta, desligou o disjuntor e devorou o pudim.", "mentira": "diga que ficou no sofá o tempo todo.", "suspeita": "Há uma colher suja de amarelo na bolsa de {n}.", "alibi": "Um áudio gravado no apagão registra o ronco inconfundível de {n} na sala.", "furo": "O relógio de {n} marca 200 passos durante o apagão."}, {"papel": "Síndico(a)", "segredo": "No apagão você desceu à portaria para buscar uma pizza só para você.", "objetivo": "Não conte sobre a pizza.", "motivo": "Você desligou o disjuntor e comeu o pudim no escuro.", "mentira": "diga que estava na portaria.", "suspeita": "{n} sabe exatamente onde fica o disjuntor.", "alibi": "A câmera da portaria mostra {n} com uma pizza durante todo o apagão.", "furo": "A câmera da portaria não registrou {n} em nenhum momento."}, {"papel": "Vizinho(a)", "segredo": "Você veio à festa sem convite.", "objetivo": "Não revele que ninguém chamou você.", "motivo": "Você passou a semana sentindo o cheiro do pudim pela janela.", "mentira": "diga que foi ao seu apartamento regar as plantas.", "suspeita": "{n} apareceu com um pote vazio na mochila.", "alibi": "O porteiro eletrônico mostra {n} no próprio apartamento das 23h05 às 23h25.", "furo": "A porta do apartamento de {n} não foi aberta em toda a noite."}, {"papel": "Chef", "segredo": "O pudim que você trouxe era comprado pronto.", "objetivo": "Esconda a embalagem do seu pudim.", "motivo": "Aquele pudim era melhor que o seu e você precisava descobrir a receita.", "mentira": "diga que lavava louça com a anfitriã.", "suspeita": "{n} passou a noite criticando o pudim sem ter provado.", "alibi": "A anfitriã confirma que {n} lavou louça ao lado dela durante todo o apagão.", "furo": "A anfitriã passou o apagão sozinha na pia e não viu {n}."}, {"papel": "Influencer", "segredo": "Sua dieta sem açúcar é mentira.", "objetivo": "Mantenha a fama de quem nunca come doce.", "motivo": "Você queria a foto e a primeira colherada.", "mentira": "diga que fazia uma live no corredor.", "suspeita": "{n} tem uma mancha de calda na manga.", "alibi": "A live de {n} mostra o corredor sem cortes durante o apagão.", "furo": "A live de {n} caiu às 23h09 e só voltou às 23h24."}, {"papel": "Professor(a)", "segredo": "Você cochila em toda festa.", "objetivo": "Não admita que dormiu.", "motivo": "Depois de um dia inteiro de provas, você merecia o pudim todo.", "mentira": "diga que jogava cartas com os convidados na mesa.", "suspeita": "{n} foi visto procurando uma colher.", "alibi": "Três convidados lembram de {n} dando as cartas à luz de vela durante o apagão.", "furo": "Os convidados da mesa dizem que a cadeira de {n} ficou vazia no apagão."}], "locais": [{"nome": "Cozinha", "achado": "Migalhas de pudim na pia e uma colher abandonada."}, {"nome": "Sala de estar", "achado": "Uma almofada fora do lugar, com um pouco de calda."}, {"nome": "Corredor", "achado": "Pegadas de meia pegajosas perto do disjuntor."}, {"nome": "Varanda", "achado": "Um pote vazio escondido atrás do vaso de planta."}]}, {"titulo": "O bigode no retrato", "pergunta": "quem pintou o bigode?", "introducao": "Na festa do bairro, alguém pintou um bigode verde no retrato do prefeito.", "fatos": ["O bigode foi pintado entre 20h00 e 20h15.", "A tinta saiu da caixa que estava ao lado do palco."], "personagens": [{"papel": "Dentista", "segredo": "Você ficou no carro ensaiando um pedido de aumento.", "objetivo": "Não fale do aumento.", "motivo": "Você pintou o bigode porque o retrato não mostrava os dentes.", "mentira": "diga que ficou no carro.", "suspeita": "{n} criticou o sorriso do retrato.", "alibi": "O estacionamento filmou {n} dentro do carro das 19h55 às 20h20.", "furo": "O carro de {n} passou o dia na oficina."}, {"papel": "Padeiro(a)", "segredo": "Você estava na cozinha testando uma receita secreta de pistache.", "objetivo": "Proteja a receita.", "motivo": "Você pintou o bigode porque o prefeito disse que seu pão era seco.", "mentira": "diga que ficou na cozinha.", "suspeita": "{n} tem uma mancha verde no avental.", "alibi": "{n} aparece numa transmissão ao vivo na cozinha das 20h00 às 20h20.", "furo": "A cozinha ficou trancada das 20h00 às 20h20, e {n} não tem a chave."}, {"papel": "Bibliotecário(a)", "segredo": "Você leu histórias no palco sem óculos, inventando metade.", "objetivo": "Não admita que perdeu os óculos.", "motivo": "Você pintou o bigode para o prefeito parecer o vilão do seu livro.", "mentira": "diga que estava no palco lendo.", "suspeita": "{n} mexeu na caixa de tintas às 19h30.", "alibi": "Um vídeo mostra {n} no palco das 19h55 às 20h20.", "furo": "Um vídeo mostra o palco vazio das 20h00 às 20h15, quando {n} diz que lia."}, {"papel": "Mágico(a)", "segredo": "Você não conseguiu sair do baú do seu truque.", "objetivo": "Finja que era ensaio.", "motivo": "Você pintou o bigode para criar a maior distração da carreira.", "mentira": "diga que ficou dentro do baú.", "suspeita": "{n} usa luvas e se recusa a tirá-las.", "alibi": "O cadeado digital registra {n} dentro do baú das 19h50 às 20h20.", "furo": "O baú de {n} foi visto aberto e vazio às 20h05."}, {"papel": "Carteiro(a)", "segredo": "Você leu um cartão-postal que não era seu.", "objetivo": "Guarde o segredo do cartão.", "motivo": "O prefeito nunca respondeu suas reclamações sobre os cachorros do bairro.", "mentira": "diga que jogava bingo na barraca.", "suspeita": "{n} tem uma mancha verde no dedo.", "alibi": "A cartela de {n} foi conferida em todas as rodadas do bingo, das 20h00 às 20h15.", "furo": "O bingo não vendeu nenhuma cartela para {n}."}, {"papel": "Pipoqueiro(a)", "segredo": "Sua receita secreta é manteiga de mercado.", "objetivo": "Proteja a fama da sua pipoca.", "motivo": "O prefeito proibiu seu carrinho na praça.", "mentira": "diga que não saiu do carrinho de pipoca.", "suspeita": "{n} reclamou do prefeito a noite toda.", "alibi": "A fila da pipoca confirma que {n} serviu sem parar das 20h00 às 20h15.", "furo": "O carrinho de {n} ficou abandonado das 20h00 às 20h15 e a pipoca queimou."}, {"papel": "Professor(a) de Arte", "segredo": "Você acha o retrato lindo e tem vergonha disso.", "objetivo": "Finja que detesta o retrato.", "motivo": "Você quis dar uma melhorada artística no quadro.", "mentira": "diga que pintava o rosto das crianças na tenda.", "suspeita": "{n} leva um pincel atrás da orelha.", "alibi": "Os pais fotografaram {n} pintando crianças na tenda das 20h00 às 20h15.", "furo": "A tenda de pintura fechou às 19h50 e {n} saiu levando o pincel."}, {"papel": "Segurança", "segredo": "Você assistiu à novela durante o turno.", "objetivo": "Não revele que estava distraído(a).", "motivo": "Você apostou que ninguém repararia num bigode.", "mentira": "diga que vigiava o portão.", "suspeita": "{n} era quem sabia onde ficava a caixa de tintas.", "alibi": "A câmera do portão mostra {n} parado(a) ali das 20h00 às 20h15.", "furo": "A câmera do portão mostra o posto de {n} vazio das 20h00 às 20h15."}], "locais": [{"nome": "Diante do retrato", "achado": "Tinta preta ainda fresca na moldura."}, {"nome": "Mesa de tintas", "achado": "Um pincel fino foi usado e devolvido ao lugar errado."}, {"nome": "Portão de entrada", "achado": "Alguém passou apressado(a), deixando cair um recibo."}, {"nome": "Banco da praça", "achado": "Um lenço sujo de tinta foi esquecido ali."}]}, {"titulo": "O casamento coaxante", "pergunta": "quem trocou a música?", "introducao": "Às 18h10, em vez da marcha nupcial, tocou um coral de sapos.", "fatos": ["Às 18h00 o pendrive certo estava na mesa de som.", "A mesa de som fica atrás do altar."], "personagens": [{"papel": "Florista", "segredo": "Você mudou seu lugar na lista de mesas, lá na entrada.", "objetivo": "Esconda a mudança.", "motivo": "Você trocou a música porque o buquê ainda não tinha chegado.", "mentira": "diga que arrumava a entrada.", "suspeita": "{n} carrega um pendrive na bolsa.", "alibi": "Fotos mostram {n} arrumando a entrada das 17h55 às 18h15.", "furo": "O fotógrafo ficou na entrada das 18h00 às 18h10 e não viu {n}."}, {"papel": "Cerimonialista", "segredo": "Você correu ao carro porque esqueceu as alianças.", "objetivo": "Não admita o esquecimento.", "motivo": "Você trocou a música para ganhar tempo.", "mentira": "diga que foi ao carro buscar as alianças.", "suspeita": "{n} pediu para atrasar a cerimônia.", "alibi": "A câmera da rua mostra {n} revirando o carro das 17h58 às 18h12.", "furo": "O carro de {n} não foi aberto depois das 17h00."}, {"papel": "Confeiteiro(a)", "segredo": "Você ficou na câmara fria consertando o bolo que amassou.", "objetivo": "Não conte que o bolo amassou.", "motivo": "Você trocou a música porque o bolo não estava pronto.", "mentira": "diga que estava na câmara fria.", "suspeita": "{n} rondou a mesa de som às 17h30.", "alibi": "O sensor da porta confirma {n} na câmara fria das 17h50 às 18h15.", "furo": "A câmara fria ficou trancada e vazia desde as 17h30, apesar do que {n} conta."}, {"papel": "Juiz(a) de paz", "segredo": "Você parou para comer pastel e perdeu a hora.", "objetivo": "Culpe o trânsito.", "motivo": "Você trocou a música porque não aguenta mais marcha nupcial.", "mentira": "diga que estava comendo pastel.", "suspeita": "{n} já disse que detesta marcha nupcial.", "alibi": "A câmera da pastelaria mostra {n} lá até as 18h20.", "furo": "A pastelaria onde {n} diz ter comido não abriu hoje."}, {"papel": "DJ", "segredo": "Sua playlist foi copiada de outra festa.", "objetivo": "Defenda sua originalidade.", "motivo": "Os noivos vetaram todas as suas músicas.", "mentira": "diga que testava o som no salão de festas.", "suspeita": "{n} tem um pendrive igualzinho no bolso.", "alibi": "A gravação do salão registra a voz de {n} testando o microfone das 17h55 às 18h15.", "furo": "O salão de festas só foi destrancado às 19h00, então {n} não testou som algum."}, {"papel": "Fotógrafo(a)", "segredo": "Você esqueceu o cartão de memória na primeira hora.", "objetivo": "Não conte que perdeu fotos.", "motivo": "Você queria um vídeo viral da reação dos convidados.", "mentira": "diga que fotografava a noiva no jardim.", "suspeita": "{n} já estava filmando antes dos sapos começarem.", "alibi": "As fotos da noiva no jardim, feitas por {n}, vão das 17h55 às 18h12.", "furo": "A noiva nunca foi ao jardim e não há fotos de {n} nesse horário."}, {"papel": "Padrinho", "segredo": "Você perdeu o discurso e vai improvisar.", "objetivo": "Finja que o discurso está pronto.", "motivo": "O noivo contou seu apelido de infância para todo mundo.", "mentira": "diga que ensaiava o discurso com o noivo.", "suspeita": "{n} ria antes de entender a piada.", "alibi": "O noivo confirma que {n} ensaiou o discurso com ele das 17h55 às 18h10.", "furo": "O noivo estava sozinho na sacristia e não viu {n}."}, {"papel": "Madrinha", "segredo": "Seu vestido está preso com fita adesiva.", "objetivo": "Disfarce o problema do vestido.", "motivo": "Você perdeu uma aposta e tinha que causar na cerimônia.", "mentira": "diga que retocava a maquiagem com as outras madrinhas.", "suspeita": "{n} foi vista perto do altar segurando um pendrive.", "alibi": "O vídeo das madrinhas mostra {n} se maquiando das 17h55 às 18h12.", "furo": "As madrinhas dizem que {n} não apareceu para a maquiagem."}], "locais": [{"nome": "Jardim", "achado": "Pisadas fundas na grama perto do lago."}, {"nome": "Salão de festas", "achado": "Um cabo foi desconectado da caixa de som."}, {"nome": "Sacristia", "achado": "A porta estava entreaberta e havia um som tocando baixinho."}, {"nome": "Lago dos sapos", "achado": "Um aparelho de som escondido entre as plantas."}]}, {"titulo": "A vaquinha do escritório", "pergunta": "quem levou a vaquinha?", "introducao": "Sexta-feira, 15h00. A vaquinha do bolo de aniversário (R$ 380) estava na gaveta da copa. Às 15h20, a gaveta estava vazia.", "fatos": ["O dinheiro sumiu entre 15h00 e 15h20.", "A gaveta não foi arrombada: abriu com uma chave comum, que todos têm.", "Nada mais foi mexido na copa."], "personagens": [{"papel": "Estagiário(a)", "segredo": "Você passou a tarde no depósito jogando no celular, escondido(a), porque ninguém te deu tarefa.", "objetivo": "Evite contar do jogo.", "motivo": "Você pegou o dinheiro para pagar uma conta urgente e pretendia repor na segunda.", "mentira": "diga que estava no depósito, jogando no celular.", "suspeita": "{n} foi visto(a) rondando a copa às 14h55.", "alibi": "A câmera do depósito mostra {n} jogando no celular das 15h00 às 15h20.", "furo": "A câmera do depósito não mostra {n} em nenhum momento das 15h00 às 15h20."}, {"papel": "Contador(a)", "segredo": "Você ficou na sala 2 devorando um pacote inteiro de biscoitos recheados.", "objetivo": "Evite falar dos biscoitos.", "motivo": "Você pegou a vaquinha por impulso, para cobrir um erro na planilha, e pretendia repor.", "mentira": "diga que ficou trabalhando na sala 2.", "suspeita": "{n} comentou que a gaveta da copa era mal guardada.", "alibi": "O sensor da porta da sala 2 mostra a porta fechada, com {n} dentro, das 15h00 às 15h20.", "furo": "O sensor da porta da sala 2 mostra a sala vazia das 15h00 às 15h20, e {n} não estava lá."}, {"papel": "Analista de TI", "segredo": "Você ficou numa ligação longa com o suporte do roteador, que não resolveu nada.", "objetivo": "Não admita que o roteador continua quebrado.", "motivo": "Você pegou a vaquinha para comprar um roteador novo e virar o herói da firma.", "mentira": "diga que estava em ligação com o suporte do roteador.", "suspeita": "{n} reclamou que ninguém valoriza o setor de TI.", "alibi": "A operadora registrou uma ligação de {n} para o suporte das 15h00 às 15h20.", "furo": "A operadora não registra nenhuma ligação de {n} entre 15h00 e 15h20."}, {"papel": "Gerente", "segredo": "Você estava no carro, no estacionamento, em videochamada com um concorrente, atrás de outro emprego.", "objetivo": "Esconda a entrevista.", "motivo": "Você pegou a vaquinha para pagar a própria festa de despedida.", "mentira": "diga que estava no carro, ao telefone.", "suspeita": "{n} foi o(a) último(a) a sair da copa antes das 15h00.", "alibi": "A câmera do estacionamento mostra {n} no carro, em videochamada, das 15h00 às 15h20.", "furo": "A câmera do estacionamento mostra o carro de {n} vazio das 15h00 às 15h20."}, {"papel": "Recepcionista", "segredo": "Você esqueceu de comprar o bolo que prometeu.", "objetivo": "Não revele o esquecimento.", "motivo": "Precisava comprar um presente atrasado.", "mentira": "diga que atendia uma entrega na recepção.", "suspeita": "{n} voltou do almoço com a carteira vazia e saiu à tarde com sacola.", "alibi": "O entregador confirma que ficou com {n} na recepção das 15h00 às 15h20.", "furo": "Nenhuma entrega chegou hoje e a recepção de {n} ficou vazia."}, {"papel": "Designer", "segredo": "Você usa a impressora para fazer convites pessoais.", "objetivo": "Esconda os convites.", "motivo": "Queria trocar de fone de ouvido ainda hoje.", "mentira": "diga que apresentava o layout em videochamada.", "suspeita": "{n} apareceu com um fone novo.", "alibi": "A gravação da videochamada mostra {n} das 15h00 às 15h20.", "furo": "A videochamada de {n} foi cancelada às 14h50."}, {"papel": "RH", "segredo": "Você sabe o salário de todo mundo e já comentou.", "objetivo": "Negue qualquer fofoca.", "motivo": "Você queria provar que a gaveta era insegura e exagerou.", "mentira": "diga que entrevistava um candidato.", "suspeita": "{n} falou sobre segurança da gaveta na semana passada.", "alibi": "O candidato confirma a entrevista com {n} das 15h00 às 15h20.", "furo": "O candidato faltou e a sala de entrevista de {n} ficou apagada."}, {"papel": "Vendedor(a)", "segredo": "Você inventou uma meta batida.", "objetivo": "Mantenha a história da grande venda.", "motivo": "O boleto venceu hoje e a comissão atrasou.", "mentira": "diga que visitava um cliente.", "suspeita": "{n} pagou um boleto no fim da tarde.", "alibi": "O cliente registrou a visita de {n} das 14h45 às 15h40, do outro lado da cidade.", "furo": "O crachá de {n} registra presença no prédio às 15h05, sem nenhuma visita marcada."}], "locais": [{"nome": "Copa", "achado": "A gaveta de dinheiro foi aberta e fechada com cuidado."}, {"nome": "Sala de reuniões", "achado": "Um envelope vazio foi esquecido embaixo da mesa."}, {"nome": "Recepção", "achado": "O livro de visitas tem uma página arrancada."}, {"nome": "Impressora", "achado": "Uma folha com números riscados ficou na bandeja."}]}, {"titulo": "A última pizza da estação Orion", "pergunta": "quem comeu a pizza?", "introducao": "Estação Orion, 04h00 do ciclo noturno. A última pizza congelada estava no freezer. Às 04h20, só restava a caixa vazia.", "fatos": ["A pizza sumiu entre 04h00 e 04h20.", "O freezer estava em manutenção e não registrou quem o abriu.", "Só a tripulação da noite estava acordada."], "personagens": [{"papel": "Capitão(ã)", "segredo": "Você estava na cabine de comando, no rádio, falando com a família lá na Terra.", "objetivo": "Não mostre que está com saudade.", "motivo": "Você sentiu falta de pizza de verdade e aproveitou o freezer em manutenção.", "mentira": "diga que falava com a família pelo rádio.", "suspeita": "{n} disse que liderar missão dá muita fome.", "alibi": "O rádio de longa distância registra uma chamada de {n} para a Terra das 04h00 às 04h20.", "furo": "O rádio de longa distância não registra nenhuma transmissão de {n} entre 04h00 e 04h20."}, {"papel": "Engenheiro(a)", "segredo": "Você estava na casa de máquinas consertando uma falha elétrica que você mesmo(a) causou.", "objetivo": "Não conte que a falha foi sua.", "motivo": "Você derrubou o freezer sem querer e comeu a pizza antes que descongelasse.", "mentira": "diga que consertava a falha na casa de máquinas.", "suspeita": "{n} sabe desligar o freezer pelo painel.", "alibi": "O robô de manutenção filmou {n} soldando fios na casa de máquinas das 04h00 às 04h20.", "furo": "O robô de manutenção filmou a casa de máquinas vazia das 04h00 às 04h20, sem {n}."}, {"papel": "Médico(a)", "segredo": "Você estava na enfermaria tirando um cochilo escondido, de touca de dormir.", "objetivo": "Diga que era uma pausa técnica.", "motivo": "Você estava de dieta há semanas e não resistiu à pizza.", "mentira": "diga que descansava na enfermaria.", "suspeita": "{n} foi visto(a) lendo uma receita de molho.", "alibi": "O monitor da enfermaria registra {n} deitado(a) na maca, com batimentos calmos, das 04h00 às 04h20.", "furo": "O monitor da enfermaria ficou desligado e a maca de {n} estava arrumada das 04h00 às 04h20."}, {"papel": "Botânico(a)", "segredo": "Você estava na estufa conversando com os tomates para que cresçam mais rápido.", "objetivo": "Finja que era uma medição científica.", "motivo": "Você queria testar um tomate da estufa na pizza e acabou comendo tudo.", "mentira": "diga que media as plantas na estufa.", "suspeita": "{n} tinha molho de tomate na manga do uniforme.", "alibi": "As câmeras da estufa mostram {n} conversando com os tomates das 04h00 às 04h20.", "furo": "As câmeras da estufa mostram os tomates sozinhos das 04h00 às 04h20, sem {n}."}, {"papel": "Piloto", "segredo": "Você tem enjoo em gravidade zero.", "objetivo": "Não deixe descobrirem seu enjoo.", "motivo": "Três meses de ração seca levaram você ao limite.", "mentira": "diga que treinava no simulador.", "suspeita": "{n} tem cheiro de orégano no uniforme.", "alibi": "O simulador registra manobras de {n} das 04h00 às 04h20.", "furo": "O simulador não foi ligado nesta noite, apesar do que {n} diz."}, {"papel": "Geólogo(a)", "segredo": "Sua pedra lunar rara veio da Terra.", "objetivo": "Defenda o valor da pedra.", "motivo": "Você trocou o jantar por trabalho e acordou faminto(a).", "mentira": "diga que catalogava pedras no laboratório.", "suspeita": "{n} limpou o forno sem ninguém pedir.", "alibi": "O microscópio salvou amostras de {n} a cada minuto das 04h00 às 04h20.", "furo": "O microscópio não salvou nada de {n} entre 04h00 e 04h20."}, {"papel": "Comunicador(a)", "segredo": "Você ouve conversas alheias pelo intercomunicador.", "objetivo": "Não revele o que escutou.", "motivo": "A última pizza seria o seu presente de aniversário.", "mentira": "diga que fazia o boletim na cabine de rádio.", "suspeita": "{n} perguntou duas vezes quantas pizzas restavam.", "alibi": "O boletim ao vivo de {n} foi gravado sem pausas das 04h00 às 04h20.", "furo": "O boletim de {n} era uma gravação antiga, e a cabine estava vazia."}, {"papel": "Cientista", "segredo": "Seu experimento é um pote de iogurte esquecido.", "objetivo": "Faça o experimento parecer importante.", "motivo": "Você quis usar a pizza como amostra e acabou provando.", "mentira": "diga que observava o experimento no módulo 3.", "suspeita": "{n} tem molho de tomate na luva.", "alibi": "A escotilha do módulo 3 mostra {n} lá dentro das 04h00 às 04h20.", "furo": "A escotilha do módulo 3 não abriu para {n} em toda a noite."}], "locais": [{"nome": "Cozinha da estação", "achado": "Um forno ainda morno e cheiro de queijo no ar."}, {"nome": "Módulo 3", "achado": "Luvas deixadas sobre a bancada, sujas de molho."}, {"nome": "Cabine de rádio", "achado": "O registro de áudio tem um corte estranho."}, {"nome": "Corredor da escotilha", "achado": "Migalhas flutuando perto da escotilha."}]}, {"titulo": "A fantasia de unicórnio", "pergunta": "quem levou o unicórnio?", "introducao": "Baile de fantasias do bairro. A fantasia de unicórnio, favorita ao prêmio, estava no varal. Às 22h15, só restava o cabide.", "fatos": ["A fantasia sumiu entre 22h00 e 22h15.", "O concurso de fantasias começa às 22h30.", "O varal fica ao lado da pista de dança."], "personagens": [{"papel": "Pirata", "segredo": "Você ficou preso(a) na porta do banheiro com a perna de pau, na fila.", "objetivo": "Evite contar que a perna de pau emperrou.", "motivo": "Você achou o unicórnio imbatível e queria vencer o concurso.", "mentira": "diga que estava na fila do banheiro.", "suspeita": "{n} tem purpurina no chapéu.", "alibi": "A fila do banheiro inteira jura que {n} ficou preso(a) na porta das 22h00 às 22h15.", "furo": "A fila do banheiro jura que ninguém viu {n} por ali entre 22h00 e 22h15."}, {"papel": "Palhaço(a)", "segredo": "Você estava no palco fazendo bichinhos de balão para as crianças.", "objetivo": "Finja que foi tudo improvisado.", "motivo": "Você queria entrar de surpresa no concurso vestido(a) de unicórnio.", "mentira": "diga que fazia balões no palco.", "suspeita": "{n} comentou que o unicórnio tinha o tamanho ideal.", "alibi": "Dezenas de fotos mostram {n} fazendo balões no palco das 22h00 às 22h15.", "furo": "As fotos do palco das 22h00 às 22h15 não mostram {n} em lugar nenhum."}, {"papel": "Bruxo(a)", "segredo": "Você estava na cozinha mexendo o caldo verde da festa, sem parar.", "objetivo": "Não deixe ninguém saber que era só caldo.", "motivo": "Você apostou com o Seu Juca que ganharia o concurso.", "mentira": "diga que mexia o caldo verde na cozinha.", "suspeita": "{n} foi visto(a) rindo sozinho(a) perto do varal.", "alibi": "A cozinheira jura que {n} mexeu o caldo verde sem parar das 22h00 às 22h15.", "furo": "O caldo verde queimou no fundo da panela: {n} não mexeu nele nesse horário."}, {"papel": "Super-herói(na)", "segredo": "Você estava no telhado, resgatando o gato da vizinha.", "objetivo": "Não conte que tem medo de altura.", "motivo": "Você queria dar um susto nos amigos usando o chifre do unicórnio.", "mentira": "diga que resgatava o gato no telhado.", "suspeita": "{n} foi visto(a) carregando uma escada.", "alibi": "A vizinha filmou {n} resgatando o gato do telhado das 22h00 às 22h15.", "furo": "A vizinha filmou o telhado das 22h00 às 22h15 e {n} não aparece em nenhuma cena."}, {"papel": "Fada", "segredo": "Sua varinha é um rolo de papel pintado.", "objetivo": "Não deixe tocarem na varinha.", "motivo": "O unicórnio ia ganhar de você no concurso.", "mentira": "diga que dançava no meio da pista.", "suspeita": "{n} tem pelos cor-de-rosa nas asas.", "alibi": "O vídeo da pista mostra {n} dançando sem parar das 22h00 às 22h15.", "furo": "O vídeo da pista não mostra {n} das 22h00 às 22h15."}, {"papel": "Vampiro(a)", "segredo": "Você tem pavor de escuro.", "objetivo": "Mantenha a pose assustadora.", "motivo": "Sua capa rasgou e você precisava de outra fantasia.", "mentira": "diga que consertava a capa com a costureira.", "suspeita": "{n} chegou com capa e saiu perguntando sobre a votação.", "alibi": "A costureira confirma que costurou a capa no corpo de {n} das 22h00 às 22h15.", "furo": "A costureira guardou a agulha às 21h30 e não viu {n} depois."}, {"papel": "Astronauta", "segredo": "Seu capacete está preso na cabeça.", "objetivo": "Disfarce o problema.", "motivo": "Você treinou a semana toda e não aceita perder para um unicórnio.", "mentira": "diga que tirava fotos no painel da entrada.", "suspeita": "{n} foi visto perto do varal.", "alibi": "As fotos do painel mostram {n} das 22h00 às 22h15.", "furo": "O painel da entrada não registrou nenhuma foto de {n}."}, {"papel": "Cowboy/Cowgirl", "segredo": "Seu chapéu é emprestado e já amassou.", "objetivo": "Esconda o amassado.", "motivo": "Você quis laçar o prêmio do jeito mais fácil.", "mentira": "diga que jogava argolas na barraca.", "suspeita": "{n} tem um prendedor de roupa no bolso.", "alibi": "O dono da barraca anotou as jogadas de {n} das 22h00 às 22h15.", "furo": "O dono da barraca diz que {n} não jogou nenhuma argola."}], "locais": [{"nome": "Pista de dança", "achado": "Um chifre de unicórnio caído entre os confetes."}, {"nome": "Painel de fotos", "achado": "Uma foto foi arrancada às pressas."}, {"nome": "Varal de fantasias", "achado": "A fantasia de unicórnio sumiu do cabide."}, {"nome": "Barraca de argolas", "achado": "Uma argola foi lançada longe, quebrando a fila."}]}]}.casos;
-const CHAVE = "alibi-placar-v1";
-const tela = document.getElementById("tela");
-const FASES = ["Jogadores", "Cartas secretas", "Rodada 1", "Rodada 2", "Rodada 3", "Votação", "Revelação"];
-const PERG = ["o que você viu que ninguém mais percebeu?", "em uma frase, onde você estava?", "quem parece menos suspeito(a), e por quê?", "que detalhe só quem estava lá saberia?", "em quem você não confia agora?"];
-const ICO = { alibi: "✅ Álibi", furo: "⚠️ Furo na história", vazia: "❓ Prova sumida", indicio: "🔎 Indício", local: "📍 Local examinado" };
-let B, c, P = [], lupas = [], papeis = [], N = 5, prot = -1, ultProt = -1, silenciado = [], medAviso = [], testemunho = [], cena = [], NC = 1, cs = [], loc = [], crime = 0, contam = [], frust = false, sab = [], est = [], quadro = [], log = [], votos = [], desl = 0;
-let emJogo = false, nomesSalvos = [], tm = null, mudo = false, ac;
+(function(){
+'use strict';
 
-const esc = t => t.replace(/[&<>"']/g, x => `&#${x.charCodeAt(0)};`);
-const sorteio = n => Math.floor(Math.random() * n);
-const embaralhar = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const r = sorteio(i + 1); [a[i], a[r]] = [a[r], a[i]]; } return a; };
-const tx = (t, s) => t.replaceAll("{n}", `<b>${esc(P.find(x => x.s === s).nome)}</b> (${B.personagens[s].papel})`);
-
-// ---- Sons ----
-try { mudo = localStorage.getItem("alibi-mudo") === "1"; } catch {}
-const tom = (f, d = .15, tp = "sine", t0 = 0, v = .1) => { if (mudo) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + t0; o.type = tp; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d); } catch {} };
-const som = {
-  toque: () => tom(520, .06, "triangle", 0, .06),
-  virar: () => { tom(220, .12, "sawtooth", 0, .05); tom(330, .15, "triangle", .08); },
-  fim: () => [0, .25, .5].forEach(t => tom(880, .18, "square", t, .07)),
-  carimbo: () => { tom(90, .25, "sine", 0, .3); tom(60, .35, "square", .02, .08); },
-  vitoria: () => [523, 659, 784, 1047].forEach((f, i) => tom(f, .25, "triangle", i * .12)),
-  derrota: () => [392, 330, 262, 196].forEach((f, i) => tom(f, .3, "sawtooth", i * .15, .07))
-};
-const bm = document.createElement("button");
-bm.className = "mudo"; bm.setAttribute("aria-label", "Ligar ou desligar o som");
-const rot = () => { bm.textContent = mudo ? "🔇" : "🔊"; }; rot();
-bm.onclick = () => { mudo = !mudo; try { localStorage.setItem("alibi-mudo", mudo ? "1" : "0"); } catch {} rot(); };
-document.body.appendChild(bm);
-document.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.classList.contains("mudo") && !b.classList.contains("carta")) som.toque(); });
-
-// ---- Placar acumulado ----
-function lerPlacar() { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { return {}; } }
-function gravarPlacar(p) { try { localStorage.setItem(CHAVE, JSON.stringify(p)); } catch {} }
-function pontuar(nome, pts) { const p = lerPlacar(), k = "j:" + nome.toLowerCase(); p[k] = { nome: p[k]?.nome || nome, pts: (p[k]?.pts || 0) + pts }; gravarPlacar(p); }
-function placarHtml() {
-  const l = Object.values(lerPlacar()).sort((a, b) => b.pts - a.pts);
-  return l.length ? `<ol class="placar">` + l.map(x => `<li><span>${esc(x.nome)}</span><b>${x.pts}</b></li>`).join("") + `</ol>` : `<p class="centro">Nenhuma partida ainda.</p>`;
-}
-
-// ---- Timer ----
-function limparTimer() { if (tm) { clearInterval(tm.id); tm = null; } }
-function iniciarTimer(seg, aoFim) {
-  limparTimer();
-  const box = document.getElementById("timer");
-  box.classList.remove("fim");
-  box.innerHTML = `<span class="tempo" id="tempo"></span><button class="sec mini" id="pausa">Pausar</button>`;
-  const t = tm = { resta: seg, fimEm: Date.now() + seg * 1000, pausado: false, id: 0 };
-  const el = document.getElementById("tempo"), pausa = document.getElementById("pausa");
-  const desenhar = () => { el.textContent = `${Math.floor(t.resta / 60)}:${String(t.resta % 60).padStart(2, "0")}`; };
-  desenhar();
-  t.id = setInterval(() => {
-    if (t.pausado) return;
-    t.resta = Math.max(0, Math.ceil((t.fimEm - Date.now()) / 1000));
-    desenhar();
-    if (!t.resta) { limparTimer(); box.classList.add("fim"); box.innerHTML = `<span class="tempo">Tempo esgotado</span>`; som.fim(); if (aoFim) aoFim(); }
-  }, 250);
-  pausa.onclick = () => {
-    t.pausado = !t.pausado;
-    if (t.pausado) t.resta = Math.max(0, Math.ceil((t.fimEm - Date.now()) / 1000)); else t.fimEm = Date.now() + t.resta * 1000;
-    pausa.textContent = t.pausado ? "Retomar" : "Pausar";
-  };
-}
-
-function mostrar(html, fase) {
-  limparTimer();
-  tela.innerHTML = html;
-  document.getElementById("progresso").hidden = fase === undefined;
-  if (fase !== undefined) {
-    document.getElementById("barra").style.width = `${(fase + 1) / FASES.length * 100}%`;
-    document.getElementById("fase").textContent = `${FASES[fase]}: fase ${fase + 1} de ${FASES.length}`;
-  }
-  window.scrollTo(0, 0);
-}
-const clique = (id, fn) => { document.getElementById(id).onclick = fn; };
-
-function inicio() {
-  emJogo = false;
-  mostrar(`<h1>Álibi</h1><p class="centro">5 a 8 pessoas, 1 celular. Provas, sabotagem e dedução.</p>` +
-    CASOS.map((h, i) => `<button class="sec" data-h="${i}">${h.titulo}</button>`).join("") +
-    `<h2>Placar geral</h2>${placarHtml()}<button class="sec" id="zerar">Zerar placar</button>`);
-  tela.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { B = CASOS[b.dataset.h]; nomes(); });
-  const z = document.getElementById("zerar"); let pronto = false;
-  z.onclick = () => {
-    if (!pronto) { pronto = true; z.textContent = "Toque de novo para apagar tudo"; setTimeout(() => { pronto = false; z.textContent = "Zerar placar"; }, 4000); }
-    else { gravarPlacar({}); inicio(); }
-  };
-}
-
-function nomes() { desenharNomes(Math.max(5, Math.min(8, nomesSalvos.length || 5)), nomesSalvos); }
-
-function desenharNomes(n, atuais) {
-  const campos = Array.from({ length: n }, (_, i) => `<input maxlength="12" aria-label="Nome do jogador ${i + 1}" placeholder="Jogador ${i + 1}" value="${esc(atuais[i] || "")}">`).join("");
-  mostrar(`<h2>Quem vai investigar?</h2><p>De 5 a 8 jogadores. Até 12 caracteres por nome.</p>${campos}<p class="sub">${n} jogadores: ${n >= 8 ? 3 : n >= 6 ? 2 : 1} culpado(s)</p><button class="sec" id="mais">Mais um jogador</button><button class="sec" id="menos">Menos um jogador</button><p class="erro" id="erro" role="alert"></p><button id="ir">Distribuir cartas</button>`, 0);
-  const ler = () => [...tela.querySelectorAll("input")].map(i => i.value.trim());
-  clique("mais", () => { if (n < 8) desenharNomes(n + 1, ler()); });
-  clique("menos", () => { if (n > 5) desenharNomes(n - 1, ler()); });
-  clique("ir", () => {
-    const lista = ler();
-    if (lista.some(x => !x) || new Set(lista.map(x => x.toLowerCase())).size < n) { document.getElementById("erro").textContent = "Preencha todos os nomes, sem repetir."; return; }
-    nomesSalvos = lista; N = n;
-    const ord = embaralhar(B.personagens.map((_, i) => i)).slice(0, N);
-    NC = N >= 8 ? 3 : N >= 6 ? 2 : 1;
-    const emb = embaralhar([...Array(N).keys()]), cjs = emb.slice(0, NC);
-    papeis = Array(N).fill("comum"); cjs.forEach(k => { papeis[k] = "culpado"; }); papeis[emb[NC]] = "detetive"; papeis[emb[NC + 1]] = "medico";
-    cs = cjs.map(k => ord[k]);
-    P = lista.map((nome, k) => ({ nome, s: ord[k] }));
-    crime = sorteio(B.locais.length);
-    const outros = B.locais.map((_, x) => x).filter(x => x !== crime);
-    loc = Array(N).fill(-1);
-    cjs.forEach(k => { loc[k] = crime; });
-    embaralhar(P.map((_, m) => m).filter(m => papeis[m] !== "culpado")).forEach((m, t) => { loc[m] = t < 3 ? outros[t] : outros[sorteio(3)]; });
-    contam = B.locais.map(() => []); frust = false;
-    testemunho = papeis.map((p, i) => {
-      if (p === "culpado") return `<p><b>Onde você estava:</b> ${esc(B.locais[crime].nome)}, o local do crime. Ninguém mais inocente passou por lá. Diga que estava em outro lugar e invente quem viu você.</p>`;
-      const mesmos = P.map((_, m) => m).filter(m => m !== i && loc[m] === loc[i]);
-      return `<p><b>Onde você estava:</b> ${esc(B.locais[loc[i]].nome)}. ${mesmos.length ? `Você viu lá: <b>${esc(P[mesmos[sorteio(mesmos.length)]].nome)}</b> (você pode ter visto só parte do grupo).` : "Você não viu mais ninguém."}</p>`;
-    });
-    lupas = Array(N).fill(0); sab = P.map(() => ({ co: true, si: true })); prot = -1; ultProt = -1; silenciado = Array(N).fill(false); medAviso = [];
-    quadro = []; log = []; votos = []; desl = sorteio(N); emJogo = true;
-    mostrar(`<h2>${B.titulo}</h2><p>${B.introducao}</p><div class="pista"><b>Como funciona:</b> o crime aconteceu em <b>${esc(B.locais[crime].nome)}</b>. Cada pessoa estava em um dos locais da história e vai receber isso na carta. ${NC > 1 ? "Os " + NC + " culpados estavam no local do crime e se conhecem" : "O culpado estava no local do crime"}, e vai mentir sobre onde esteve. O detetive examina um local por rodada, o médico lacra um local contra contaminação, e os culpados podem contaminar locais e silenciar inocentes. Antes da rodada 1, cada um diz em voz alta onde estava.</div><button id="ir">Ver cartas</button>`, 1);
-    clique("ir", () => passar(0, 1, carta));
-  });
-}
-
-function passar(i, fase, depois) {
-  const nome = esc(P[i].nome), t0 = Date.now();
-  mostrar(`<div class="centro"><h2>Passe o celular para ${nome}</h2><p>Os outros não podem olhar.</p><button id="ir">Sou ${nome}</button></div>`, fase);
-  clique("ir", () => { if (Date.now() - t0 > 400) depois(i); });
-}
-
-const QUEM = { culpado: "Você é culpado(a).", detetive: "Você é inocente e é o DETETIVE.", medico: "Você é inocente e é o MÉDICO.", comum: "Você é inocente." };
-const DICA = {
-  culpado: "<p><b>Sabotagens (1 uso de cada):</b> contaminar um local, para que no próximo exame do detetive lá apareça o seu nome como se você tivesse estado (falha se o médico lacrou o local), ou silenciar um inocente, que perde a próxima vez de agir. Todos sabem onde foi o crime: você precisa dizer que estava em outro lugar.</p>",
-  detetive: "<p><b>Detetive:</b> em cada rodada, você examina um local e vê com certeza metade das pessoas que realmente estavam lá. O local do crime não dá pistas. Quem aparece em um lugar diferente do que declarou mentiu. Decida se publica o que viu.</p>",
-  medico: "<p><b>Médico:</b> na sua vez, você lacra um local até a sua próxima vez: ninguém consegue contaminá-lo. Se alguém tentar, você é avisado(a). Não pode lacrar o mesmo local duas vezes seguidas.</p>",
-  comum: "<p>Você não tem lupa. Conte o que viu, compare as histórias dos outros com a sua e vote.</p>"
+/* ---------- Dados: funções do jogo ---------- */
+var FUNCOES={
+  assassino:{nome:'Assassino',desc:'De noite, escolha quem eliminar. De dia, finja ser inocente. Vença quando sobrarem tantos assassinos quanto inocentes.'},
+  detetive:{nome:'Detetive',desc:'De noite, investigue uma pessoa e descubra se ela é assassina. Não pode investigar a mesma pessoa duas vezes.'},
+  anjo:{nome:'Anjo',desc:'De noite, proteja uma pessoa do ataque. Pode proteger a si mesmo uma vez só e não repete a mesma pessoa em noites seguidas.'},
+  vigia:{nome:'Vigia',desc:'De noite, vigie uma pessoa e descubra se alguém agiu sobre ela naquela noite. Não descobre quem foi.'},
+  palhaco:{nome:'Palhaço',desc:'Você quer ser eliminado na votação do dia. Se conseguir, vence sozinho e o jogo acaba.'},
+  inocente:{nome:'Inocente',desc:'Sem poderes. Converse, observe e vote para eliminar os assassinos.'}
 };
 
-function carta(i) {
-  const s = P[i].s, ps = B.personagens[s], pa = papeis[i], eh = pa === "culpado", cum = eh && NC > 1 ? `<p><b>Seus cúmplices:</b> ${P.filter((_, m) => papeis[m] === "culpado" && m !== i).map(p => esc(p.nome)).join(", ")}. Vocês se conhecem e sabotam separadamente.</p>` : "";
-  mostrar(`<div class="timer" id="timer"><span>Você terá 30 s para ler.</span></div><button class="carta" id="carta" aria-label="Virar carta"><div class="miolo"><div class="face frente"><p class="titulo">Confidencial</p><p>Toque para virar</p></div><div class="face verso" id="verso"></div></div></button><button id="ir" hidden>Esconder e continuar</button>`, 1);
-  const el = document.getElementById("carta"), verso = document.getElementById("verso"), ir = document.getElementById("ir"), box = document.getElementById("timer");
-  const limpar = () => setTimeout(() => { if (!el.classList.contains("virada")) verso.innerHTML = ""; }, 700);
-  const fechar = () => { el.classList.remove("virada"); limpar(); el.disabled = true; ir.hidden = false; };
-  el.onclick = () => {
-    if (el.classList.toggle("virada")) {
-      navigator.vibrate?.(40); som.virar();
-      verso.innerHTML = `<h3>${ps.papel}</h3><p><b>${QUEM[pa]}</b></p><p>${eh ? ps.motivo : ps.segredo}</p><p>${eh ? "Minta: " + ps.mentira : ps.objetivo}</p>${DICA[pa]}${cum}${testemunho[i] || ""}`;
-      ir.hidden = false;
-      iniciarTimer(30, fechar);
-    } else { limparTimer(); box.innerHTML = `<span>Carta escondida.</span>`; limpar(); }
-  };
-  clique("ir", () => i < N - 1 ? passar(i + 1, 1, carta) : declaracoes());
+/* ---------- Estado (fica dentro da função, sem globais) ---------- */
+var app=document.getElementById('app');
+var st={nomes:['','','','',''],jogadores:[],i:0,aberta:false,limite:0};
+var timer=null,tsTela=0;
+
+/* ---------- Utilidades ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function vibrar(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function embaralhar(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function limparTimer(){if(timer){clearInterval(timer);timer=null;}}
+function tela(html){limparTimer();tsTela=Date.now();app.innerHTML=html;window.scrollTo(0,0);}
+function toqueDuplo(){return Date.now()-tsTela<400;}
+
+/* ---------- Regras ---------- */
+function qtdAssassinos(n){return n<=7?1:(n<=10?2:3);}
+function montarFuncoes(n){
+  var l=[],k=qtdAssassinos(n),i;
+  for(i=0;i<k;i++)l.push('assassino');
+  l.push('detetive');l.push('anjo');
+  if(n>=6)l.push('palhaco');
+  if(n>=7)l.push('vigia');
+  while(l.length<n)l.push('inocente');
+  return embaralhar(l);
+}
+function sortear(nomes){
+  var f=montarFuncoes(nomes.length);
+  return nomes.map(function(nome,i){return {nome:nome,funcao:f[i],vivo:true};});
 }
 
-function declaracoes() {
-  mostrar(`<h2>Declarações</h2><p>O crime aconteceu em <b>${esc(B.locais[crime].nome)}</b>. Cada pessoa diz em voz alta onde estava e quem viu lá. Prestem atenção: o culpado vai mentir.</p>${B.locais.map(l => `<div class="pista">${esc(l.nome)}</div>`).join("")}<button id="ir">Começar a investigação</button>`, 2);
-  clique("ir", () => vez(0, 0));
+/* ---------- Telas ---------- */
+function telaInicial(){
+  tela('<h1>Álibi</h1><p class="sub">Um jogo de funções para jogar em família.<br>Um celular, passando de mão em mão.</p>'+
+    '<div class="painel"><p>Cada um recebe uma função em segredo. De noite os poderes agem, de dia a família discute e vota.</p></div>'+
+    '<button data-acao="novo">Novo jogo</button>');
 }
 
-// ---- Rodadas: investigação secreta + discussão ----
-function vez(n, r) {
-  if (n === 0) lupas = papeis.map(p => p === "detetive" ? 1 : 0);
-  if (n === N) return discutir(r);
-  const k = (n + r) % N;
-  passar(k, 2 + r, () => agir(k, r, n));
+function lerNomes(){
+  var ins=app.querySelectorAll('input[data-nome]');
+  for(var i=0;i<ins.length;i++)st.nomes[i]=ins[i].value;
 }
-
-function feito(msg, prox, r) {
-  mostrar(`<div class="centro"><h2>Feito</h2><p>${msg}</p><button id="ir">Esconder e continuar</button></div>`, 2 + r);
-  clique("ir", prox);
-}
-
-function agir(k, r, n) {
-  const pa = papeis[k], eh = pa === "culpado", sb = sab[k], prox = () => vez(n + 1, r);
-  const b = (cls, attr, t) => `<button class="${cls}" ${attr}>${t}</button>`;
-  const locs = B.locais.map((l, x) => ({ l, x }));
-  if (silenciado[k]) {
-    silenciado[k] = false;
-    log.push(`Rodada ${r + 1}: ${esc(P[k].nome)} estava silenciado(a) e perdeu a vez.`);
-    return feito("Alguém silenciou você: nesta vez você não pode agir.", prox, r);
-  }
-  let h = `<h2>Investigação de ${esc(P[k].nome)}</h2><p>Rodada ${r + 1} de 3.${pa === "detetive" ? ` Lupa desta rodada: <b>${lupas[k]}</b>.` : ""}</p>`;
-  if (pa === "medico" && medAviso.length) { h += medAviso.map(t => `<div class="pista">${t}</div>`).join(""); medAviso = []; }
-  if (lupas[k] > 0) h += `<p class="sub">Examinar um local (só você vê o resultado):</p>` + locs.map(o => b("sec", `data-e="${o.x}"`, esc(o.l.nome))).join("");
-  if (pa === "medico") h += `<p class="sub">Lacrar um local contra contaminação até a sua próxima vez:</p>` + locs.filter(o => o.x !== ultProt).map(o => b("sec", `data-d="${o.x}"`, esc(o.l.nome))).join("");
-  const sabOk = eh && (sb.co || sb.si);
-  if (sabOk) {
-    h += `<p class="sub">Sabotagem (só você vê esta parte):</p>`;
-    if (sb.co) h += b("sec", 'id="co"', "Contaminar um local");
-    if (sb.si) h += b("sec", 'id="si"', "Silenciar um inocente");
-  }
-  const tem = lupas[k] > 0 || pa === "medico" || sabOk;
-  if (!tem) h += `<p class="sub">Você não tem nenhuma ação nesta rodada.</p>`;
-  h += b("", 'id="pass"', tem ? "Passar a vez sem agir" : "Continuar");
-  mostrar(h, 2 + r);
-  tela.querySelectorAll("[data-e]").forEach(x => x.onclick = () => examinar(k, Number(x.dataset.e), r, prox));
-  tela.querySelectorAll("[data-d]").forEach(x => x.onclick = () => {
-    const m = Number(x.dataset.d);
-    prot = m; ultProt = m;
-    log.push(`Rodada ${r + 1}: ${esc(P[k].nome)} (o médico) lacrou ${esc(B.locais[m].nome)}.`);
-    feito(`Você lacrou <b>${esc(B.locais[m].nome)}</b> até a sua próxima vez.`, prox, r);
+function telaNomes(erro){
+  var h='<h2>Quem vai jogar?</h2><p class="sub">De 5 a 12 jogadores.</p><div class="lista">';
+  st.nomes.forEach(function(n,i){
+    h+='<input data-nome="1" maxlength="14" autocomplete="off" placeholder="Jogador '+(i+1)+'" aria-label="Nome do jogador '+(i+1)+'" value="'+esc(n)+'">';
   });
-  const co = document.getElementById("co"); if (co) co.onclick = () => alvos(k, "co", r, n, prox);
-  const si = document.getElementById("si"); if (si) si.onclick = () => alvos(k, "si", r, n, prox);
-  clique("pass", () => { if (pa === "medico") { prot = -1; ultProt = -1; } prox(); });
+  h+='</div><div class="linha"><button class="sec" data-acao="menos"'+(st.nomes.length<=5?' disabled':'')+'>Menos um</button>'+
+     '<button class="sec" data-acao="mais"'+(st.nomes.length>=12?' disabled':'')+'>Mais um</button></div>'+
+     '<p class="erro" role="alert">'+(erro||'')+'</p><button data-acao="sortear">Sortear funções</button>'+
+     '<button class="sec" data-acao="inicio">Voltar</button>';
+  tela(h);
+}
+function validarNomes(){
+  var vistos={},lista=[];
+  for(var i=0;i<st.nomes.length;i++){
+    var n=st.nomes[i].trim();
+    if(!n)return {erro:'Preencha o nome de todos os jogadores.'};
+    var c=n.toLowerCase();
+    if(vistos[c])return {erro:'Há nomes repetidos: '+esc(n)+'.'};
+    vistos[c]=1;lista.push(n);
+  }
+  return {lista:lista};
 }
 
-function alvos(k, tipo, r, n, prox) {
-  const lista = tipo === "co"
-    ? B.locais.map((l, x) => x !== crime ? `<button class="sec" data-t="${x}">${esc(l.nome)}</button>` : "").join("")
-    : P.map((p, m) => papeis[m] !== "culpado" ? `<button class="sec" data-t="${m}">${esc(p.nome)} (${B.personagens[p.s].papel})</button>` : "").join("");
-  mostrar(`<h2>${tipo === "co" ? "Contaminar qual local?" : "Silenciar quem?"}</h2>${lista}<button id="volta">Voltar</button>`, 2 + r);
-  tela.querySelectorAll("[data-t]").forEach(x => x.onclick = () => sabotar(k, Number(x.dataset.t), tipo, r, prox));
-  clique("volta", () => agir(k, r, n));
+function telaPassar(){
+  var j=st.jogadores[st.i],n=st.jogadores.length;
+  tela('<div class="prog"><div style="width:'+Math.round(st.i/n*100)+'%"></div></div>'+
+    '<div class="passe"><p>Passe o celular para</p><h2>'+esc(j.nome)+'</h2>'+
+    '<button data-acao="receber">Sou '+esc(j.nome)+'</button></div>');
 }
 
-function sabotar(k, m, tipo, r, prox) {
-  sab[k][tipo] = false;
-  if (tipo === "co") {
-    const nl = esc(B.locais[m].nome);
-    if (prot === m) {
-      frust = true;
-      log.push(`Rodada ${r + 1}: ${esc(P[k].nome)} (culpado) tentou contaminar ${nl}, mas o local estava lacrado.`);
-      medAviso.push(`Rodada ${r + 1}: alguém tentou contaminar <b>${nl}</b>, mas o seu lacre funcionou.`);
-      quadro.push({ por: -1, m: -1, r, tipo: "indicio", txt: "Uma tentativa de contaminar um local foi frustrada por um lacre." });
-      return feito("A contaminação falhou: o local estava lacrado. O uso foi gasto e ficou um indício no quadro.", prox, r);
-    }
-    contam[m].push(k);
-    log.push(`Rodada ${r + 1}: ${esc(P[k].nome)} (culpado) contaminou ${nl}.`);
-    feito(`<b>${nl}</b> foi contaminado: no próximo exame do detetive lá, o seu nome vai aparecer como se você tivesse estado.`, prox, r);
-  } else {
-    silenciado[m] = true;
-    log.push(`Rodada ${r + 1}: ${esc(P[k].nome)} (culpado) silenciou ${esc(P[m].nome)}.`);
-    feito(`<b>${esc(P[m].nome)}</b> perderá a próxima vez de agir.`, prox, r);
+function conteudoCarta(j){
+  var f=FUNCOES[j.funcao],extra='';
+  if(j.funcao==='assassino'){
+    var outros=st.jogadores.filter(function(x){return x.funcao==='assassino'&&x!==j;}).map(function(x){return esc(x.nome);});
+    extra='<p>'+(outros.length?'Seus comparsas: <b>'+outros.join(', ')+'</b>':'Você age sozinho.')+'</p>';
+  }
+  return '<div class="nome">'+f.nome+'</div><p>'+f.desc+'</p>'+extra+
+    '<p class="tempo" id="tempo">Some sozinha em 30 s</p><p class="dica">Toque para esconder</p>';
+}
+function telaCarta(){
+  var j=st.jogadores[st.i],n=st.jogadores.length;
+  var h='<div class="prog"><div style="width:'+Math.round(st.i/n*100)+'%"></div></div>'+
+    '<h2>'+esc(j.nome)+'</h2>'+
+    '<div class="carta" id="carta" role="button" tabindex="0" aria-label="Carta secreta. Toque para virar." data-acao="virar">';
+  h+=st.aberta?conteudoCarta(j):'<div class="nome" style="animation:none">?</div><p class="dica">Toque para ver sua função</p>';
+  h+='</div><button data-acao="proximo"'+(st.aberta?' disabled':'')+'>Esconder e passar</button>';
+  tela(h);
+  if(st.aberta){
+    st.limite=Date.now()+30000;
+    timer=setInterval(function(){
+      var s=Math.ceil((st.limite-Date.now())/1000),el=document.getElementById('tempo');
+      if(s<=0){fecharCarta();return;}
+      if(el)el.textContent='Some sozinha em '+s+' s';
+    },500);
   }
 }
+function abrirCarta(){st.aberta=true;vibrar(30);telaCarta();}
+function fecharCarta(){st.aberta=false;telaCarta();}
 
-function examinar(k, x, r, prox) {
-  lupas[k]--;
-  const nl = esc(B.locais[x].nome);
-  let txt;
-  if (x === crime) txt = `<b>${nl}:</b> o local do crime está cheio de pegadas misturadas. Não dá para saber quem esteve aqui.`;
-  else {
-    const reais = P.map((_, m) => m).filter(m => loc[m] === x), falsos = contam[x].filter(m => !reais.includes(m));
-    contam[x] = [];
-    const vistos = [...new Set([...falsos, ...embaralhar(reais).slice(0, Math.ceil(reais.length / 2))])];
-    txt = vistos.length ? `<b>${nl}:</b> você viu com certeza: ${vistos.map(m => esc(P[m].nome)).join(", ")}. Outras pessoas podem ter estado lá.` : `<b>${nl}:</b> ninguém foi visto lá.`;
+function telaFim(){
+  tela('<h2>Todos já viram a carta</h2><div class="painel"><p>As funções estão sorteadas. A noite chega no próximo passo.</p></div>'+
+    '<button data-acao="novo">Novo jogo</button>');
+}
+
+/* ---------- Eventos ---------- */
+app.addEventListener('click',function(e){
+  var el=e.target.closest('[data-acao]');
+  if(!el||el.disabled)return;
+  var a=el.getAttribute('data-acao');
+  if(a==='novo'||a==='inicio'){if(a==='inicio')telaInicial();else telaNomes();}
+  else if(a==='mais'){lerNomes();if(st.nomes.length<12)st.nomes.push('');telaNomes();}
+  else if(a==='menos'){lerNomes();if(st.nomes.length>5)st.nomes.pop();telaNomes();}
+  else if(a==='sortear'){
+    lerNomes();var v=validarNomes();
+    if(v.erro){telaNomes(v.erro);return;}
+    st.jogadores=sortear(v.lista);st.i=0;st.aberta=false;telaPassar();
   }
-  log.push(`Rodada ${r + 1}: ${esc(P[k].nome)} examinou ${nl}.`);
-  mostrar(`<h2>${nl}</h2><span class="tag">${ICO.local}</span><div class="pista">${txt}</div><p>Só você viu isso. Publicado no quadro, o resultado aparece com o seu nome e todos confiam nele.</p><button id="pub">Publicar no quadro</button><button class="sec" id="seg">Guardar em segredo</button>`, 2 + r);
-  clique("pub", () => { quadro.push({ por: k, m: -1, r, tipo: "local", txt }); log[log.length - 1] += " Publicou."; prox(); });
-  clique("seg", prox);
-}
+  else if(a==='receber'){if(toqueDuplo())return;st.aberta=false;telaCarta();}
+  else if(a==='virar'){if(st.aberta)fecharCarta();else abrirCarta();}
+  else if(a==='proximo'){
+    if(toqueDuplo())return;
+    st.i++;st.aberta=false;
+    if(st.i>=st.jogadores.length)telaFim();else telaPassar();
+  }
+});
+app.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.id==='carta'){e.preventDefault();e.target.click();}
+});
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden&&st.aberta)fecharCarta();
+});
 
-function discutir(r) {
-  const elenco = P.map(p => `${esc(p.nome)}: ${B.personagens[p.s].papel}`).join("<br>");
-  const pistas = [...B.fatos, ...(r >= 1 ? P.map(p => tx(B.personagens[p.s].suspeita, p.s)) : [])].map(t => `<div class="pista">${t}</div>`).join("");
-  const qd = quadro.length ? quadro.map(e => `<div class="pista"><span class="tag">${ICO[e.tipo]}</span><span class="tag">Rodada ${e.r + 1}${e.por >= 0 ? ", por " + esc(P[e.por].nome) : ""}</span><br>${e.txt}</div>`).join("") : `<p>Nenhuma prova publicada ainda.</p>`;
-  mostrar(`<div class="timer" id="timer"></div><div class="pista"><b>Interrogatório:</b> ${esc(P[(r + desl) % N].nome)}, ${PERG[(r * 2 + desl) % PERG.length]} Responda em voz alta.</div><h2>Quadro de provas</h2>${qd}<h2>Pistas públicas</h2>${pistas}<p class="sub">${elenco}</p><button id="ir">${r < 2 ? "Próxima rodada" : "Ir para a defesa final"}</button>`, 2 + r);
-  iniciarTimer(90);
-  clique("ir", () => r < 2 ? vez(0, r + 1) : defesas());
-}
-
-// ---- Defesa final ----
-function defesas() {
-  mostrar(`<div class="centro"><h2>Defesa final</h2><p>Antes de votar, cada pessoa tem 15 segundos para se defender em voz alta e dizer em quem desconfia.</p><button id="ir">Começar as defesas</button><button class="sec" id="pula">Pular para a votação</button></div>`, 5);
-  clique("ir", () => defesa(0));
-  clique("pula", () => passar(0, 5, votar));
-}
-
-function defesa(i) {
-  const t0 = Date.now();
-  mostrar(`<div class="timer" id="timer"></div><h2>Defesa de ${esc(P[i].nome)}</h2><p>Você tem 15 segundos. Fale agora!</p><button id="ir">${i < N - 1 ? "Próxima defesa" : "Ir para a votação"}</button>`, 5);
-  iniciarTimer(15);
-  clique("ir", () => { if (Date.now() - t0 < 400) return; i < N - 1 ? defesa(i + 1) : passar(0, 5, votar); });
-}
-
-// ---- Votação ----
-function votar(i, sel = []) {
-  const op = P.map((j, k) => k === i ? "" : `<button class="${sel.includes(k) ? "" : "sec"}" data-v="${k}">${sel.includes(k) ? "✔ " : ""}${esc(j.nome)} (${B.personagens[j.s].papel})</button>`).join("");
-  mostrar(`<h2>${esc(P[i].nome)}, ${B.pergunta}</h2>${NC > 1 ? `<p>Escolha ${NC} pessoas (${sel.length}/${NC}).</p>` : ""}${op}${NC > 1 ? `<button id="ok" ${sel.length === NC ? "" : "disabled"}>Continuar</button>` : ""}`, 5);
-  tela.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
-    const k = Number(b.dataset.v);
-    if (NC === 1) return confirmar(i, [k]);
-    votar(i, sel.includes(k) ? sel.filter(x => x !== k) : sel.length < NC ? [...sel, k] : sel);
-  });
-  if (NC > 1) clique("ok", () => { if (sel.length === NC) confirmar(i, sel); });
-}
-
-function confirmar(i, ks) {
-  const t0 = Date.now(), nm = ks.map(k => esc(P[k].nome)).join(", ");
-  mostrar(`<div class="centro"><h2>Confirmar voto em ${nm}?</h2><p>Depois de confirmar, não dá para mudar.</p><button id="sim">Confirmar voto</button><button class="sec" id="nao">Voltar</button></div>`, 5);
-  clique("nao", () => votar(i));
-  clique("sim", () => {
-    if (Date.now() - t0 < 400) return;
-    votos[i] = ks;
-    if (i < N - 1) return passar(i + 1, 5, votar);
-    mostrar(`<div class="centro"><h2>Votos lacrados</h2><p>Coloquem o celular no centro da mesa.</p><button id="ir">Revelar ${NC > 1 ? "culpados" : "culpado"}</button></div>`, 5);
-    clique("ir", revelar);
-  });
-}
-
-// ---- Revelação em 3 etapas ----
-function revelar() {
-  emJogo = false;
-  const total = P.map((_, k) => votos.flat().filter(v => v === k).length);
-  const lim = [...total].sort((a, b) => b - a)[NC];
-  const cps = P.map((_, k) => k).filter(k => papeis[k] === "culpado");
-  const pegos = cps.filter(k => total[k] > lim);
-  const pts = P.map(() => 0);
-  cps.forEach(k => { if (!pegos.includes(k)) pts[k] += 2; else P.forEach((_, j) => { if (papeis[j] !== "culpado") pts[j] += 1; }); });
-  if (pegos.length) { if (quadro.some(e => e.tipo === "local")) pts[papeis.indexOf("detetive")] += 1; if (frust) pts[papeis.indexOf("medico")] += 1; }
-  P.forEach((p, k) => { if (pts[k]) pontuar(p.nome, pts[k]); });
-  const nomeC = k => esc(P[k].nome);
-
-  const e1 = () => {
-    navigator.vibrate?.([80, 60, 160]); setTimeout(som.carimbo, 1800);
-    mostrar(`<div class="centro"><h2>${NC > 1 ? "As pessoas culpadas são..." : "A pessoa culpada é..."}</h2>${cps.map(k => `<p class="carimbo">${nomeC(k)}</p><p>${B.personagens[P[k].s].papel}</p>`).join("")}<div class="tarde"><button id="ir">Continuar</button></div></div>`, 6);
-    clique("ir", e2);
-  };
-  const e2 = () => {
-    const onde = P.map((p, m) => `<p class="sub"><b>${esc(p.nome)}</b>: ${esc(B.locais[loc[m]].nome)}${papeis[m] === "culpado" ? " (culpado)" : ""}</p>`).join("");
-    mostrar(`<h2>Onde cada um estava</h2><p>O crime aconteceu em <b>${esc(B.locais[crime].nome)}</b>.</p>${onde}<p class="sub">Detetive: <b>${nomeC(papeis.indexOf("detetive"))}</b>. Médico: <b>${nomeC(papeis.indexOf("medico"))}</b>.</p><h2>Relatório da investigação</h2>${log.length ? log.map(l => `<p class="sub">${l}</p>`).join("") : "<p>Ninguém investigou.</p>"}<button id="ir">Continuar</button>`, 6);
-    clique("ir", e3);
-  };
-  const e3 = () => {
-    pegos.length ? som.vitoria() : som.derrota();
-    const votosHtml = P.map((j, k) => `<li><span>${esc(j.nome)}</span><b>${total[k]} voto(s)</b></li>`).join("");
-    const ptsHtml = P.map((j, k) => `<li><span>${esc(j.nome)}</span><b>+${pts[k]}</b></li>`).join("");
-    const titulo = pegos.length === NC ? "Os inocentes venceram!" : pegos.length ? "Vitória parcial!" : "Fuga perfeita!";
-    const msg = NC === 1
-      ? (pegos.length ? "O culpado foi pego! Cada inocente ganha 1 ponto. O detetive ganha +1 se publicou um exame, e o médico +1 se frustrou uma sabotagem." : `${nomeC(cps[0])} escapou e ganha 2 pontos.`)
-      : `${pegos.length} de ${NC} culpados foram pegos. Cada inocente ganha 1 ponto por culpado pego. O detetive ganha +1 se publicou um exame, e o médico +1 se frustrou uma sabotagem. Cada culpado que escapou ganha 2 pontos.`;
-    mostrar(`<div class="centro"><h2>${titulo}</h2><p>${msg}</p></div><h2>Votos</h2><ol class="placar">${votosHtml}</ol><h2>Pontos da partida</h2><ol class="placar">${ptsHtml}</ol><h2>Placar geral</h2>${placarHtml()}<button id="ir">Repetir esta história</button><button class="sec" id="outra">Escolher outra história</button>`, 6);
-    clique("ir", nomes); clique("outra", inicio);
-  };
-  e1();
-}
-
-window.addEventListener("beforeunload", e => { if (emJogo) e.preventDefault(); });
-document.addEventListener("visibilitychange", () => { const el = document.querySelector(".carta.virada"); if (document.hidden && el) el.click(); });
-
-inicio();
+telaInicial();
 })();
 </script>
 </body>
